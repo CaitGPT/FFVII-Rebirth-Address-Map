@@ -1,0 +1,2396 @@
+{
+ "format": "rebirth-address-map/1",
+ "game": "FINAL FANTASY VII REBIRTH 1.005",
+ "builds": {
+  "steam-1.005": {
+   "pe_timestamp": "0x6A16CED2",
+   "size_of_image": "0x99D9000",
+   "text_vsize": "0x5566102",
+   "exe_sha256": "752807180c4ed919667ff0ec163046410187e873888dd75248e78aaa72e363dc"
+  },
+  "epic-1.005": {
+   "pe_timestamp": "0x6A176A26",
+   "size_of_image": "0x99D9000",
+   "text_vsize": "0x556629E",
+   "exe_sha256": "73d13281072fa54d8fdcae8323bd76dbf6c2662c37e0d3a2f2b61ac2eb60168c"
+  }
+ },
+ "entries": [
+  {
+   "name": "ue.UObject.ProcessEvent",
+   "kind": "func",
+   "source": "UE4SS log on both copies",
+   "method": "masked",
+   "portable": "40 55 56 57 41 54 41 55 41 56 41 57 B8 F0 00 00 00 E8 ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x19981F0",
+     "check": "40 55 56 57 41 54 41 55 41 56 41 57"
+    },
+    "epic-1.005": {
+     "rva": "0x1998200",
+     "check": "40 55 56 57 41 54 41 55 41 56 41 57"
+    }
+   }
+  },
+  {
+   "name": "ue.UObject.ProcessInternal",
+   "kind": "func",
+   "source": "UE4SS log on both copies",
+   "method": "masked",
+   "portable": "40 53 55 56 57 41 56 B8 80 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 70 48 8B 72 10",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x13450D4",
+     "check": "40 53 55 56 57 41 56 B8 80 00 00 00"
+    },
+    "epic-1.005": {
+     "rva": "0x13450D4",
+     "check": "40 53 55 56 57 41 56 B8 80 00 00 00"
+    }
+   }
+  },
+  {
+   "name": "ue.ProcessLocalScriptFunction",
+   "kind": "func",
+   "source": "UE4SS log on both copies",
+   "method": "masked",
+   "portable": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 41 20 4C 8B DA 48 8B D1",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1998680",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x1998690",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "ue.UObject.ProcessConsoleExec",
+   "kind": "func",
+   "source": "UE4SS log on both copies",
+   "method": "layout",
+   "portable": null,
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x17815F4",
+     "check": "B8 38 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x1781604",
+     "check": "B8 38 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "ue.UObject.CallFunctionByNameWithArguments",
+   "kind": "func",
+   "source": "UE4SS log on both copies",
+   "method": "masked+strings",
+   "portable": "40 55 53 56 57 41 54 41 55 41 56 41 57 B8 48 01 00 00 E8 ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1781610",
+     "check": "40 55 53 56 57 41 54 41 55 41 56 41 57"
+    },
+    "epic-1.005": {
+     "rva": "0x1781620",
+     "check": "40 55 53 56 57 41 54 41 55 41 56 41 57"
+    }
+   }
+  },
+  {
+   "name": "ue.StaticConstructObject_Internal",
+   "kind": "func",
+   "source": "UE4SS log (patternsleuth) on both copies",
+   "method": "masked",
+   "portable": "48 89 5C 24 10 48 89 74 24 18 55 57 41 54 41 56 41 57 48 8D AC 24 50 FF FF FF B8 B0 01 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xB1EB58",
+     "check": "48 89 5C 24 10 48 89 74 24 18 55 57 41 54 41 56"
+    },
+    "epic-1.005": {
+     "rva": "0xB1EB58",
+     "check": "48 89 5C 24 10 48 89 74 24 18 55 57 41 54 41 56"
+    }
+   }
+  },
+  {
+   "name": "ue.StaticFindObject",
+   "kind": "func",
+   "source": "string anchor, found on each copy separately",
+   "method": "masked+strings",
+   "portable": "48 89 5C 24 18 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 D9 B8 D0 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 45 33 FF 45 8A E9",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xAFB074",
+     "check": "48 89 5C 24 18 48 89 4C 24 08 55 56 57 41 54"
+    },
+    "epic-1.005": {
+     "rva": "0xAFB074",
+     "check": "48 89 5C 24 18 48 89 4C 24 08 55 56 57 41 54"
+    }
+   }
+  },
+  {
+   "name": "ue.StaticLoadObject",
+   "kind": "func",
+   "source": "string anchor, found on each copy separately",
+   "method": "masked+strings",
+   "portable": "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 88 B8 78 01 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 60 44 8B A5 E0 00 00 00 48 8D 44 24 50 4C 8B B5 E8 00 00 00",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x134FEEC",
+     "check": "40 55 53 56 57 41 54 41 55 41 56 41 57"
+    },
+    "epic-1.005": {
+     "rva": "0x134FEEC",
+     "check": "40 55 53 56 57 41 54 41 55 41 56 41 57"
+    }
+   }
+  },
+  {
+   "name": "ue.FName.FName_TCHAR",
+   "kind": "func",
+   "source": "UE4SS FName_Constructor.lua pattern on each copy",
+   "method": "exact+masked",
+   "portable": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 B8 40 04 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 30 04 00 00 45 33 F6",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xB517C4",
+     "check": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56"
+    },
+    "epic-1.005": {
+     "rva": "0xB517C4",
+     "check": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56"
+    }
+   }
+  },
+  {
+   "name": "ue.FName.ToString",
+   "kind": "func",
+   "source": "UE4SS log (patternsleuth) on both copies",
+   "method": "exact+masked",
+   "portable": "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8B EC B8 30 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 45 33 FF 48 8B DA 48 8B F9",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x8305CC",
+     "check": "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55"
+    },
+    "epic-1.005": {
+     "rva": "0x8305CC",
+     "check": "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55"
+    }
+   }
+  },
+  {
+   "name": "ue.FText.FText_FString",
+   "kind": "func",
+   "source": "UE4SS log on both copies; UE4SS 1.005 Fix signature",
+   "method": "masked",
+   "portable": "48 89 5C 24 10 57 B8 60 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 83 7A 08 01",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x120773C",
+     "check": "48 89 5C 24 10 57 B8 60 00 00 00 E8 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x120773C",
+     "check": "48 89 5C 24 10 57 B8 60 00 00 00 E8 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "ue.IConsoleManager.Get",
+   "kind": "func",
+   "source": "UE4SS log (patternsleuth) on both copies",
+   "method": "masked+strings",
+   "portable": "48 89 5C 24 08 48 89 6C 24 10 56 B8 30 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 0D ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x22170BC",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 56 B8 30 00 00 00"
+    },
+    "epic-1.005": {
+     "rva": "0x22170BC",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 56 B8 30 00 00 00"
+    }
+   }
+  },
+  {
+   "name": "ue.FlushAsyncLoading",
+   "kind": "func",
+   "source": "Junon Colosseum and an unreleased mod (proven in the game on both copies)",
+   "method": "masked",
+   "portable": "48 89 5C 24 08 48 89 6C 24 10 56 57 41 56 B8 40 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 C5 F8 29 74 24 30 8B FA 48 8B D9",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x795590",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 56 57 41 56"
+    },
+    "epic-1.005": {
+     "rva": "0x795590",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 56 57 41 56"
+    }
+   }
+  },
+  {
+   "name": "ue.AsyncLoaderThreadTls",
+   "kind": "data",
+   "source": "Junon Colosseum and an unreleased mod: FlushAsyncLoading reads the TLS slot index at +0xAC",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x8640B7C",
+     "via_rva": "0x79563C",
+     "via_len": "0x6",
+     "via_disp_at": "0x2",
+     "via_check": "8B 0D ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x8640BBC",
+     "via_rva": "0x79563C",
+     "via_len": "0x6",
+     "via_disp_at": "0x2",
+     "via_check": "8B 0D ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "ue.GUObjectArray",
+   "kind": "data",
+   "source": "UE4SS log on both copies",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x871EB28",
+     "via_rva": "0x7AFD80",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8D 0D ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x871EB68",
+     "via_rva": "0x7AFD80",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8D 0D ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "ue.GMalloc",
+   "kind": "data",
+   "source": "UE4SS log (patternsleuth) on both copies",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x8F405E0",
+     "via_rva": "0x364BEC",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 0D ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x8F40620",
+     "via_rva": "0x364BEC",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 0D ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.save.SaveData",
+   "kind": "func",
+   "source": "an unreleased mod (proven in the game)",
+   "method": "leaf-call-votes",
+   "portable": "33 C9 48 39 0D ?? ?? ?? ?? 74 13 83 3D ?? ?? ?? ?? 0E",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x92B5A4",
+     "check": "33 C9 48 39 0D ?? ?? ?? ?? 74 13"
+    },
+    "epic-1.005": {
+     "rva": "0x92B5A4",
+     "check": "33 C9 48 39 0D ?? ?? ?? ?? 74 13"
+    }
+   }
+  },
+  {
+   "name": "game.save.RecordSet",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 45 33 DB 4C 39 1D ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x92B47C",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 45 33 DB"
+    },
+    "epic-1.005": {
+     "rva": "0x92B47C",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 45 33 DB"
+    }
+   }
+  },
+  {
+   "name": "game.party.PartyManager",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "leaf-call-votes",
+   "portable": "48 8B 0D ?? ?? ?? ?? 33 C0 48 85 C9 74 07 48 8B 81 90 04 00 00 C3 CC CC",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x92DEEC",
+     "check": "48 8B 0D ?? ?? ?? ?? 33 C0 48 85 C9 74 07"
+    },
+    "epic-1.005": {
+     "rva": "0x92DEEC",
+     "check": "48 8B 0D ?? ?? ?? ?? 33 C0 48 85 C9 74 07"
+    }
+   }
+  },
+  {
+   "name": "game.party.PartyBlock",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "exact+masked",
+   "portable": "48 89 5C 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 0F B6 DA 48 8B F9 80 FB 0F 73 2B",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xF72E34",
+     "check": "48 89 5C 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0xF72E34",
+     "check": "48 89 5C 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.party.UpdatePlayerParameter",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked+strings",
+   "portable": "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 A0 FE FF FF B8 60 02 00 00 E8 ?? ?? ?? ?? 48 2B E0 C5 F8 29 B4 24 50 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 40 01 00 00 48 8B F1 48 89 4C 24 70 33 C9 48 8B FA 88 4C 24 68",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xC2A79C",
+     "check": "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57"
+    },
+    "epic-1.005": {
+     "rva": "0xC2A79C",
+     "check": "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57"
+    }
+   }
+  },
+  {
+   "name": "game.request.Dtor",
+   "kind": "func",
+   "source": "Junon Colosseum; an unreleased mod",
+   "method": "exact+masked",
+   "portable": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 33 ED 48 8B D9 39 69 08 74 0C",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xDAB118",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57"
+    },
+    "epic-1.005": {
+     "rva": "0xDAB118",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57"
+    }
+   }
+  },
+  {
+   "name": "game.materia.TxCtor",
+   "kind": "func",
+   "source": "an unreleased mod: Materia & Equipment socket transaction",
+   "method": "masked",
+   "portable": "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 41 54 41 55 41 56 41 57 48 8B EC B8 70 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 4C 8D 71 20 48 8B F1",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1790B80",
+     "check": "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55"
+    },
+    "epic-1.005": {
+     "rva": "0x1790B90",
+     "check": "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55"
+    }
+   }
+  },
+  {
+   "name": "game.materia.TxFill",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 83 79 10 00 48 8B D9 74 77 E8 ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x178FD40",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x178FD50",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.materia.TxCheck",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "leaf-call-votes",
+   "portable": "45 33 C0 80 39 04 41 8A D0 44 88 41 0C 73 33 80 79 01 10 74 25 44 38 01",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1790F54",
+     "check": "45 33 C0 80 39 04 41 8A D0 44 88 41 0C 73 33"
+    },
+    "epic-1.005": {
+     "rva": "0x1790F64",
+     "check": "45 33 C0 80 39 04 41 8A D0 44 88 41 0C 73 33"
+    }
+   }
+  },
+  {
+   "name": "game.materia.TxEdit",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "48 89 5C 24 10 48 89 74 24 18 55 57 41 54 41 56 41 57 48 8B EC B8 70 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 4C 8D B1 D8 0B 00 00 83 CE FF 41 8B 46 48",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1790094",
+     "check": "48 89 5C 24 10 48 89 74 24 18 55 57 41 54 41 56"
+    },
+    "epic-1.005": {
+     "rva": "0x17900A4",
+     "check": "48 89 5C 24 10 48 89 74 24 18 55 57 41 54 41 56"
+    }
+   }
+  },
+  {
+   "name": "game.materia.TxRefresh",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "48 89 5C 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B F9 32 DB 8A D3 48 8B CF",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D82C08",
+     "check": "48 89 5C 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x3D82C54",
+     "check": "48 89 5C 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.materia.TxCommit",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 41 56 41 57 48 8B EC B8 70 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 83 79 10 00 48 8B F9",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D81F14",
+     "check": "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55"
+    },
+    "epic-1.005": {
+     "rva": "0x3D81F60",
+     "check": "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55"
+    }
+   }
+  },
+  {
+   "name": "game.materia.TxDtor",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B D9 48 81 C1 D8 0B 00 00 E8 ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1790E7C",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x1790E8C",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.gear.EquipWeapon",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 B0 B8 50 01 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 48 45 8B F0 44 89 44 24 3C 8A DA 88 54 24 20",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D99B08",
+     "check": "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57"
+    },
+    "epic-1.005": {
+     "rva": "0x3D99B84",
+     "check": "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57"
+    }
+   }
+  },
+  {
+   "name": "game.gear.EquipArmor",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 B0 B8 50 01 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 48 45 8B F0 44 89 44 24 24 40 8A FA 88 54 24 20",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D99538",
+     "check": "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57"
+    },
+    "epic-1.005": {
+     "rva": "0x3D995B4",
+     "check": "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57"
+    }
+   }
+  },
+  {
+   "name": "game.gear.EquipAccessory",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "40 55 53 56 57 41 54 41 56 41 57 48 8D 6C 24 D9 B8 00 01 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 1F 41 8B F8 8A DA",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D9940C",
+     "check": "40 55 53 56 57 41 54 41 56 41 57 48 8D 6C 24 D9"
+    },
+    "epic-1.005": {
+     "rva": "0x3D99488",
+     "check": "40 55 53 56 57 41 54 41 56 41 57 48 8D 6C 24 D9"
+    }
+   }
+  },
+  {
+   "name": "game.gear.RemoveArmor",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 D0 B8 30 01 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 28 44 8A EA 48 89 4C 24 38 4C 8B F9 E8 ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D9E1B8",
+     "check": "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57"
+    },
+    "epic-1.005": {
+     "rva": "0x3D9E234",
+     "check": "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57"
+    }
+   }
+  },
+  {
+   "name": "game.gear.RemoveAccessory",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "48 89 5C 24 18 48 89 74 24 20 55 57 41 56 48 8D 6C 24 B9 B8 00 01 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 3F 8A DA",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D9E0A4",
+     "check": "48 89 5C 24 18 48 89 74 24 20 55 57 41 56"
+    },
+    "epic-1.005": {
+     "rva": "0x3D9E120",
+     "check": "48 89 5C 24 18 48 89 74 24 20 55 57 41 56"
+    }
+   }
+  },
+  {
+   "name": "game.summon.Equip",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 30 FF FF FF B8 D0 01 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 C8 00 00 00 45 33 ED 41 8B F8 8A DA",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x178E524",
+     "check": "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57"
+    },
+    "epic-1.005": {
+     "rva": "0x178E534",
+     "check": "48 89 5C 24 20 55 56 57 41 54 41 55 41 56 41 57"
+    }
+   }
+  },
+  {
+   "name": "game.summon.Remove",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "48 89 5C 24 18 48 89 74 24 20 55 57 41 56 48 8D 6C 24 B9 B8 00 01 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 3F 40 8A F2 48 8B F9 E8 ?? ?? ?? ?? 45 33 F6 48 8B D8",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x178E764",
+     "check": "48 89 5C 24 18 48 89 74 24 20 55 57 41 56"
+    },
+    "epic-1.005": {
+     "rva": "0x178E774",
+     "check": "48 89 5C 24 18 48 89 74 24 20 55 57 41 56"
+    }
+   }
+  },
+  {
+   "name": "game.skill.BlockSet",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "40 55 53 56 57 41 56 48 8D 6C 24 D1 B8 00 01 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D9D28C",
+     "check": "40 55 53 56 57 41 56 48 8D 6C 24 D1"
+    },
+    "epic-1.005": {
+     "rva": "0x3D9D308",
+     "check": "40 55 53 56 57 41 56 48 8D 6C 24 D1"
+    }
+   }
+  },
+  {
+   "name": "game.skill.KeyLookup",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "portable": "48 89 5C 24 08 55 48 8B EC B8 70 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B DA 48 8D 4D B0",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D70BD0",
+     "check": "48 89 5C 24 08 55 48 8B EC B8 70 00 00 00"
+    },
+    "epic-1.005": {
+     "rva": "0x3D70C1C",
+     "check": "48 89 5C 24 08 55 48 8B EC B8 70 00 00 00"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.vtable",
+   "kind": "rdata",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes+pointer",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x56714C8",
+     "points_to": "0x14A3B2C"
+    },
+    "epic-1.005": {
+     "rva": "0x56714D8",
+     "points_to": "0x14A3B3C"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.KeyDown",
+   "kind": "func",
+   "source": "an unreleased mod's hook site (vtable slot 118)",
+   "method": "masked+strings",
+   "portable": "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 58 FC FF FF",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x17F1974",
+     "check": "40 55 53 56 57 41 54 41 55 41 56 41 57"
+    },
+    "epic-1.005": {
+     "rva": "0x17F1984",
+     "check": "40 55 53 56 57 41 54 41 55 41 56 41 57"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.RefreshCategories",
+   "kind": "func",
+   "source": "an unreleased mod's hook site (vtable slot 151)",
+   "method": "masked",
+   "portable": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 B8 40 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B F9 B2 01",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xFFD7D4",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57"
+    },
+    "epic-1.005": {
+     "rva": "0xFFD7D4",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.RefreshCategories.SetItemCountCall",
+   "kind": "code",
+   "source": "an unreleased mod's hook site",
+   "method": "masked",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xFFDA17",
+     "check": "E8 ?? ?? ?? ?? 48 8B 8F 38 05 00 00"
+    },
+    "epic-1.005": {
+     "rva": "0xFFDA17",
+     "check": "E8 ?? ?? ?? ?? 48 8B 8F 38 05 00 00"
+    }
+   }
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.SetItemCountNative",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "exact+masked",
+   "portable": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 89 91 38 08 00 00",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x9703C4",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x9703C4",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.Natives",
+   "kind": "rdata",
+   "source": "an unreleased mod: the class's natives table (52 entries)",
+   "method": "xref-votes+pointer",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x66D2930",
+     "points_to": "0x6096A00"
+    },
+    "epic-1.005": {
+     "rva": "0x66D2E00",
+     "points_to": "0x6096DC8"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.StaticClassLoad",
+   "kind": "code",
+   "source": "an unreleased mod's hook site",
+   "method": "masked+strings",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3C63015",
+     "check": "48 8B 05 ?? ?? ?? ?? 33 C9 48 85 C0"
+    },
+    "epic-1.005": {
+     "rva": "0x3C63061",
+     "check": "48 8B 05 ?? ?? ?? ?? 33 C9 48 85 C0"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.StaticClass",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x90F4C80",
+     "via_rva": "0x3C63015",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x90F4C78",
+     "via_rva": "0x3C63061",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipCategorySetupItem",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "layout",
+   "portable": null,
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1853CAC",
+     "check": "48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55"
+    },
+    "epic-1.005": {
+     "rva": "0x1853CBC",
+     "check": "48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipCategorySelectedIndexChanged",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "layout",
+   "portable": null,
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x190DD98",
+     "check": "48 89 5C 24 08 48 89 74 24 10 57 B8 30 00 00 00"
+    },
+    "epic-1.005": {
+     "rva": "0x190DDA8",
+     "check": "48 89 5C 24 08 48 89 74 24 10 57 B8 30 00 00 00"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipCategoryPressedItem",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "layout",
+   "portable": null,
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3C64944",
+     "check": "48 89 5C 24 08 48 89 74 24 10 57 B8 30 00 00 00"
+    },
+    "epic-1.005": {
+     "rva": "0x3C64990",
+     "check": "48 89 5C 24 08 48 89 74 24 10 57 B8 30 00 00 00"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipIdListSetupItem",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "layout",
+   "portable": null,
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3C64D28",
+     "check": "48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55"
+    },
+    "epic-1.005": {
+     "rva": "0x3C64D74",
+     "check": "48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipIdListSelectedIndexChanged",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "layout",
+   "portable": null,
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3C64BDC",
+     "check": "48 89 5C 24 08 48 89 74 24 10 57 B8 30 00 00 00"
+    },
+    "epic-1.005": {
+     "rva": "0x3C64C28",
+     "check": "48 89 5C 24 08 48 89 74 24 10 57 B8 30 00 00 00"
+    }
+   }
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipIdListPressedItem",
+   "kind": "func",
+   "source": "an unreleased mod's hook site",
+   "method": "layout",
+   "portable": null,
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3C64A90",
+     "check": "48 89 5C 24 08 48 89 74 24 10 57 B8 30 00 00 00"
+    },
+    "epic-1.005": {
+     "rva": "0x3C64ADC",
+     "check": "48 89 5C 24 08 48 89 74 24 10 57 B8 30 00 00 00"
+    }
+   }
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.SetPadding.Function",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x92034B8",
+     "via_rva": "0x3D37A8D",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x92034A0",
+     "via_rva": "0x3D37AD9",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.SetDesiredCount.Function",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x92034D8",
+     "via_rva": "0x3D379AD",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x92034C8",
+     "via_rva": "0x3D379F9",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.GetChildAt.Function",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x9203478",
+     "via_rva": "0x3D3769D",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x9203460",
+     "via_rva": "0x3D376E9",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.ui.TextBlock.SetText.Function",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x9203128",
+     "via_rva": "0x3D2BBC5",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x9203108",
+     "via_rva": "0x3D2BC11",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.ui.ImageSet.SetSelectedIndex.Function",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x9200548",
+     "via_rva": "0x3C895E9",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x9200528",
+     "via_rva": "0x3C89635",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.ui.Widget.SetVisibility.Function",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x927A640",
+     "via_rva": "0x4AD4BED",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x927A620",
+     "via_rva": "0x4AD4C99",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.ui.Widget.SetRenderScale.Function",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x927A620",
+     "via_rva": "0x4AD49F5",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x927A600",
+     "via_rva": "0x4AD4AA1",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.ui.Widget.SetRenderTransformPivot.Function",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x927A600",
+     "via_rva": "0x4AD4AD5",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x927A5E8",
+     "via_rva": "0x4AD4B81",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.SetItemCount.Function",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x92034E0",
+     "via_rva": "0x3D37A55",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x92034A8",
+     "via_rva": "0x3D37AA1",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.RefreshItems.Function",
+   "kind": "data",
+   "source": "an unreleased mod's hook site",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x9203458",
+     "via_rva": "0x3D3785D",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x9203438",
+     "via_rva": "0x3D378A9",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.fieldload.PauseTick",
+   "kind": "func",
+   "source": "Boss Rematch (proven in the game): the pause controller's load-and-restart tick",
+   "method": "masked",
+   "portable": "48 89 74 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B F9 8B 49 18 83 E9 01",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xDCE338",
+     "check": "48 89 74 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0xDCE338",
+     "check": "48 89 74 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.save.IsSaveBusy",
+   "kind": "func",
+   "source": "Boss Rematch",
+   "method": "leaf-call-votes",
+   "portable": "48 8B 05 ?? ?? ?? ?? 48 8B 88 00 01 00 00 33 C0 38 81 90 01 00 00 75 06",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xF1321C",
+     "check": "48 8B 05 ?? ?? ?? ?? 48 8B 88 00 01 00 00 33 C0"
+    },
+    "epic-1.005": {
+     "rva": "0xF1321C",
+     "check": "48 8B 05 ?? ?? ?? ?? 48 8B 88 00 01 00 00 33 C0"
+    }
+   }
+  },
+  {
+   "name": "game.fieldload.Root",
+   "kind": "data",
+   "source": "Boss Rematch (G2)",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x91D8580",
+     "via_rva": "0xDCE443",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 15 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x91D8560",
+     "via_rva": "0xDCE443",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 15 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.flow.SetFlag",
+   "kind": "func",
+   "source": "Boss Rematch (FlowFlag)",
+   "method": "masked",
+   "portable": "48 89 5C 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 8A DA 40 8A F9 E8 ?? ?? ?? ?? 44 8A C3 40 8A D7 48 8B C8",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1371E4C",
+     "check": "48 89 5C 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x1371E58",
+     "check": "48 89 5C 24 08 57 B8 20 00 00 00 E8 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.flow.FireRestart",
+   "kind": "func",
+   "source": "Boss Rematch",
+   "method": "callgraph",
+   "portable": null,
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x14B6DD4",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x14B6DE4",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.fieldload.F",
+   "kind": "func",
+   "source": "Boss Rematch",
+   "method": "exact+masked",
+   "portable": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 8A D9 E8 ?? ?? ?? ?? 84 C0 74 09 33 D2 8A CB",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1367BFC",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x1367BFC",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.pause.Hide",
+   "kind": "func",
+   "source": "Boss Rematch (HidePause)",
+   "method": "masked",
+   "portable": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 B8 30 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 40 8A EA",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xFE213C",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57"
+    },
+    "epic-1.005": {
+     "rva": "0xFE213C",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57"
+    }
+   }
+  },
+  {
+   "name": "game.Manager",
+   "kind": "data",
+   "source": "Boss Rematch (G: lane registry at +0x170, difficulty override at +0xBC9)",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x8F325B8",
+     "via_rva": "0xDCE4A0",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x8F325F8",
+     "via_rva": "0xDCE4A0",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8B 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.fieldload.S",
+   "kind": "func",
+   "source": "Boss Rematch (singleton accessor)",
+   "method": "callgraph",
+   "portable": null,
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x8A5B8C",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x8A5B8C",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.fieldload.FieldReset",
+   "kind": "func",
+   "source": "Boss Rematch",
+   "method": "masked",
+   "portable": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B D9 48 8B 89 C8 00 00 00 E8 ?? ?? ?? ?? 48 8B 8B D0 00 00 00",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x142967C",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x142968C",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.save.LoadRequest",
+   "kind": "func",
+   "source": "Boss Rematch",
+   "method": "masked",
+   "portable": "40 53 B8 30 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 05 ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1352C60",
+     "check": "40 53 B8 30 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x1352C60",
+     "check": "40 53 B8 30 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.action.RunActionOnLane",
+   "kind": "func",
+   "source": "Boss Rematch (proven in the game)",
+   "method": "exact+masked",
+   "portable": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 41 80 F8 3D 0F 84 ?? ?? ?? ??",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1176A58",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x1176A58",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.action.RunActionOnLaneName",
+   "kind": "func",
+   "source": "Boss Rematch",
+   "method": "masked",
+   "portable": "48 89 5C 24 08 48 89 74 24 10 57 B8 60 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 40 8A F2 48 8B D9",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x11769B0",
+     "check": "48 89 5C 24 08 48 89 74 24 10 57 B8 60 00 00 00"
+    },
+    "epic-1.005": {
+     "rva": "0x11769B0",
+     "check": "48 89 5C 24 08 48 89 74 24 10 57 B8 60 00 00 00"
+    }
+   }
+  },
+  {
+   "name": "game.action.LaneTable",
+   "kind": "data",
+   "source": "Boss Rematch: FName[61] objCmn_Prog00..60",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x8FEF240",
+     "via_rva": "0x1176A73",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8D 05 ?? ?? ?? ??"
+    },
+    "epic-1.005": {
+     "rva": "0x8FEF240",
+     "via_rva": "0x1176A73",
+     "via_len": "0x7",
+     "via_disp_at": "0x3",
+     "via_check": "48 8D 05 ?? ?? ?? ??"
+    }
+   }
+  },
+  {
+   "name": "game.difficulty.GetDifficulty",
+   "kind": "func",
+   "source": "Boss Rematch (proven in the game; found there by its own signature)",
+   "method": "leaf-call-votes",
+   "portable": "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 34 84 C9 75 08 38 88 CA 0B 00 00 75 1E",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0xC215E8",
+     "check": "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 34 84 C9 75 08"
+    },
+    "epic-1.005": {
+     "rva": "0xC215E8",
+     "check": "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 34 84 C9 75 08"
+    }
+   }
+  },
+  {
+   "name": "game.difficulty.PlayerHard",
+   "kind": "data",
+   "source": "Boss Rematch (force-Hard byte)",
+   "method": "xref-votes",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x7039745",
+     "via_rva": "0xC21611",
+     "via_len": "0x7",
+     "via_disp_at": "0x2",
+     "via_check": "80 3D ?? ?? ?? ?? 00"
+    },
+    "epic-1.005": {
+     "rva": "0x7039785",
+     "via_rva": "0xC21611",
+     "via_len": "0x7",
+     "via_disp_at": "0x2",
+     "via_check": "80 3D ?? ?? ?? ?? 00"
+    }
+   }
+  }
+ ],
+ "steam_code_runs": [
+  {
+   "steam_first": "0x1BA90",
+   "steam_end": "0x136FB9B",
+   "delta": "+0x0"
+  },
+  {
+   "steam_first": "0x136FB9C",
+   "steam_end": "0x13700F6",
+   "delta": "+0x94"
+  },
+  {
+   "steam_first": "0x1371B58",
+   "steam_end": "0x1371BEA",
+   "delta": "-0x1FBC"
+  },
+  {
+   "steam_first": "0x1371CC4",
+   "steam_end": "0x137669F",
+   "delta": "+0xC"
+  },
+  {
+   "steam_first": "0x1376880",
+   "steam_end": "0x19D7ED3",
+   "delta": "+0x10"
+  },
+  {
+   "steam_first": "0x19D80E0",
+   "steam_end": "0x27FCBD4",
+   "delta": "+0x0"
+  },
+  {
+   "steam_first": "0x27FDA34",
+   "steam_end": "0x28F564F",
+   "delta": "+0x30"
+  },
+  {
+   "steam_first": "0x28F57B4",
+   "steam_end": "0x2975B22",
+   "delta": "+0x60"
+  },
+  {
+   "steam_first": "0x2975BA4",
+   "steam_end": "0x2BBFC6A",
+   "delta": "+0x90"
+  },
+  {
+   "steam_first": "0x2BBFE64",
+   "steam_end": "0x2DDA6E2",
+   "delta": "+0xC0"
+  },
+  {
+   "steam_first": "0x2DDAEB4",
+   "steam_end": "0x2EB08DA",
+   "delta": "+0xF0"
+  },
+  {
+   "steam_first": "0x2EB0A40",
+   "steam_end": "0x34EC30E",
+   "delta": "+0xC0"
+  },
+  {
+   "steam_first": "0x34EC440",
+   "steam_end": "0x36521D8",
+   "delta": "+0x90"
+  },
+  {
+   "steam_first": "0x365239C",
+   "steam_end": "0x37C2E4C",
+   "delta": "+0xC0"
+  },
+  {
+   "steam_first": "0x37C2F3C",
+   "steam_end": "0x38FAF51",
+   "delta": "+0x90"
+  },
+  {
+   "steam_first": "0x38FB094",
+   "steam_end": "0x396EE5C",
+   "delta": "+0x60"
+  },
+  {
+   "steam_first": "0x396F3E0",
+   "steam_end": "0x3A990EA",
+   "delta": "+0x90"
+  },
+  {
+   "steam_first": "0x3A9911C",
+   "steam_end": "0x3ADC501",
+   "delta": "+0xC0"
+  },
+  {
+   "steam_first": "0x3ADCB34",
+   "steam_end": "0x3B0AF04",
+   "delta": "+0x4C"
+  },
+  {
+   "steam_first": "0x3B0B168",
+   "steam_end": "0x3B24311",
+   "delta": "+0x7C"
+  },
+  {
+   "steam_first": "0x3B24344",
+   "steam_end": "0x3D8DD53",
+   "delta": "+0x4C"
+  },
+  {
+   "steam_first": "0x3D8DDC4",
+   "steam_end": "0x3DE5033",
+   "delta": "+0x7C"
+  },
+  {
+   "steam_first": "0x3DE6418",
+   "steam_end": "0x471FF6C",
+   "delta": "+0x4C"
+  },
+  {
+   "steam_first": "0x4720208",
+   "steam_end": "0x4850BD4",
+   "delta": "+0x7C"
+  },
+  {
+   "steam_first": "0x4851304",
+   "steam_end": "0x4B37D08",
+   "delta": "+0xAC"
+  },
+  {
+   "steam_first": "0x4B38094",
+   "steam_end": "0x4B397FC",
+   "delta": "+0xDC"
+  },
+  {
+   "steam_first": "0x4B39C74",
+   "steam_end": "0x4B4FD0E",
+   "delta": "+0x10C"
+  },
+  {
+   "steam_first": "0x4B4FEF0",
+   "steam_end": "0x4E142A9",
+   "delta": "+0x13C"
+  },
+  {
+   "steam_first": "0x4E145C0",
+   "steam_end": "0x4E1631C",
+   "delta": "+0x16C"
+  },
+  {
+   "steam_first": "0x4E1670C",
+   "steam_end": "0x4FC631F",
+   "delta": "+0x19C"
+  },
+  {
+   "steam_first": "0x4FC65D8",
+   "steam_end": "0x54EA60B",
+   "delta": "+0x1CC"
+  },
+  {
+   "steam_first": "0x54EA63C",
+   "steam_end": "0x5567102",
+   "delta": "+0x19C"
+  }
+ ],
+ "steam_code_exceptions": [
+  [
+   "0x1B980",
+   "0x1BA5D"
+  ],
+  [
+   "0x1BA60",
+   "0x1BA82"
+  ],
+  [
+   "0x13700F8",
+   "0x1371B55"
+  ],
+  [
+   "0x1371BEC",
+   "0x1371C2B"
+  ],
+  [
+   "0x13766F8",
+   "0x137679F"
+  ],
+  [
+   "0x13767A0",
+   "0x137686F"
+  ],
+  [
+   "0x167C9AC",
+   "0x167C9DB"
+  ],
+  [
+   "0x27FCBD4",
+   "0x27FCC73"
+  ],
+  [
+   "0x27FCC74",
+   "0x27FCCA3"
+  ],
+  [
+   "0x27FCCA4",
+   "0x27FCD1B"
+  ],
+  [
+   "0x27FCD1C",
+   "0x27FCD93"
+  ],
+  [
+   "0x27FCD94",
+   "0x27FCDCF"
+  ],
+  [
+   "0x27FCDD0",
+   "0x27FD385"
+  ],
+  [
+   "0x27FD388",
+   "0x27FD3EF"
+  ],
+  [
+   "0x27FD3F0",
+   "0x27FD41F"
+  ],
+  [
+   "0x27FD420",
+   "0x27FD4BF"
+  ],
+  [
+   "0x27FD4C0",
+   "0x27FD98B"
+  ],
+  [
+   "0x27FD98C",
+   "0x27FDA34"
+  ],
+  [
+   "0x28F5650",
+   "0x28F574B"
+  ],
+  [
+   "0x28F574C",
+   "0x28F577B"
+  ],
+  [
+   "0x28F577C",
+   "0x28F57B4"
+  ],
+  [
+   "0x2975B24",
+   "0x2975BA4"
+  ],
+  [
+   "0x297736C",
+   "0x2977385"
+  ],
+  [
+   "0x2BBFD14",
+   "0x2BBFE64"
+  ],
+  [
+   "0x2DDA6E4",
+   "0x2DDAEB4"
+  ],
+  [
+   "0x2EB0938",
+   "0x2EB098E"
+  ],
+  [
+   "0x2EB0990",
+   "0x2EB09BB"
+  ],
+  [
+   "0x2EB09BC",
+   "0x2EB09EB"
+  ],
+  [
+   "0x2EB09EC",
+   "0x2EB0A19"
+  ],
+  [
+   "0x2EE21E0",
+   "0x2EE220F"
+  ],
+  [
+   "0x34EC310",
+   "0x34EC345"
+  ],
+  [
+   "0x34EC348",
+   "0x34EC37D"
+  ],
+  [
+   "0x34EC380",
+   "0x34EC3AF"
+  ],
+  [
+   "0x34EC3B0",
+   "0x34EC3DF"
+  ],
+  [
+   "0x34EC3E0",
+   "0x34EC40F"
+  ],
+  [
+   "0x34EC410",
+   "0x34EC43F"
+  ],
+  [
+   "0x36521D8",
+   "0x365222B"
+  ],
+  [
+   "0x365222C",
+   "0x365229B"
+  ],
+  [
+   "0x365229C",
+   "0x36522CB"
+  ],
+  [
+   "0x36522CC",
+   "0x36522FB"
+  ],
+  [
+   "0x36522FC",
+   "0x365239C"
+  ],
+  [
+   "0x36524AC",
+   "0x3652567"
+  ],
+  [
+   "0x36FF35C",
+   "0x36FF49D"
+  ],
+  [
+   "0x371F3A4",
+   "0x371F691"
+  ],
+  [
+   "0x37C2E4C",
+   "0x37C2E7B"
+  ],
+  [
+   "0x37C2E7C",
+   "0x37C2EAB"
+  ],
+  [
+   "0x37C2EAC",
+   "0x37C2EDB"
+  ],
+  [
+   "0x37C2EDC",
+   "0x37C2F09"
+  ],
+  [
+   "0x37C2F0C",
+   "0x37C2F39"
+  ],
+  [
+   "0x38FAF54",
+   "0x38FAFAB"
+  ],
+  [
+   "0x38FAFAC",
+   "0x38FB003"
+  ],
+  [
+   "0x38FB004",
+   "0x38FB033"
+  ],
+  [
+   "0x38FB034",
+   "0x38FB063"
+  ],
+  [
+   "0x38FB064",
+   "0x38FB091"
+  ],
+  [
+   "0x396EEEC",
+   "0x396EF26"
+  ],
+  [
+   "0x396EF28",
+   "0x396EFBF"
+  ],
+  [
+   "0x396EFC0",
+   "0x396F057"
+  ],
+  [
+   "0x396F058",
+   "0x396F358"
+  ],
+  [
+   "0x3A990EC",
+   "0x3A9911B"
+  ],
+  [
+   "0x3A992D8",
+   "0x3A993A7"
+  ],
+  [
+   "0x3ADC53C",
+   "0x3ADCB31"
+  ],
+  [
+   "0x3B0AF04",
+   "0x3B0AFDC"
+  ],
+  [
+   "0x3B0B018",
+   "0x3B0B168"
+  ],
+  [
+   "0x3B24314",
+   "0x3B24343"
+  ],
+  [
+   "0x3D8DD54",
+   "0x3D8DDC4"
+  ],
+  [
+   "0x3DE5034",
+   "0x3DE516A"
+  ],
+  [
+   "0x3DE516C",
+   "0x3DE52A2"
+  ],
+  [
+   "0x3DE52A4",
+   "0x3DE53DA"
+  ],
+  [
+   "0x3DE53DC",
+   "0x3DE5512"
+  ],
+  [
+   "0x3DE5514",
+   "0x3DE564A"
+  ],
+  [
+   "0x3DE564C",
+   "0x3DE5677"
+  ],
+  [
+   "0x3DE5678",
+   "0x3DE56A3"
+  ],
+  [
+   "0x3DE56A4",
+   "0x3DE56CF"
+  ],
+  [
+   "0x3DE56D0",
+   "0x3DE5807"
+  ],
+  [
+   "0x3DE5808",
+   "0x3DE5837"
+  ],
+  [
+   "0x3DE5838",
+   "0x3DE5867"
+  ],
+  [
+   "0x3DE5868",
+   "0x3DE5895"
+  ],
+  [
+   "0x3DE5898",
+   "0x3DE58C5"
+  ],
+  [
+   "0x3DE58C8",
+   "0x3DE58F5"
+  ],
+  [
+   "0x3DE58F8",
+   "0x3DE5923"
+  ],
+  [
+   "0x3DE5924",
+   "0x3DE596A"
+  ],
+  [
+   "0x3DE596C",
+   "0x3DE59A6"
+  ],
+  [
+   "0x3DE59A8",
+   "0x3DE59D9"
+  ],
+  [
+   "0x3DE59DC",
+   "0x3DE5A0D"
+  ],
+  [
+   "0x3DE5A10",
+   "0x3DE5A41"
+  ],
+  [
+   "0x3DE5A44",
+   "0x3DE5A73"
+  ],
+  [
+   "0x3DE5A74",
+   "0x3DE5D7B"
+  ],
+  [
+   "0x3DE5D7C",
+   "0x3DE5DEA"
+  ],
+  [
+   "0x3DE5DEC",
+   "0x3DE5E0A"
+  ],
+  [
+   "0x3DE5E0C",
+   "0x3DE5E2A"
+  ],
+  [
+   "0x3DE5E2C",
+   "0x3DE5E4A"
+  ],
+  [
+   "0x3DE5E4C",
+   "0x3DE5E6A"
+  ],
+  [
+   "0x3DE5E6C",
+   "0x3DE5E8A"
+  ],
+  [
+   "0x3DE5E8C",
+   "0x3DE5EAA"
+  ],
+  [
+   "0x3DE5EAC",
+   "0x3DE5ECA"
+  ],
+  [
+   "0x3DE5ECC",
+   "0x3DE5EEA"
+  ],
+  [
+   "0x3DE5EEC",
+   "0x3DE5F0A"
+  ],
+  [
+   "0x3DE5F0C",
+   "0x3DE5F22"
+  ],
+  [
+   "0x3DE5F24",
+   "0x3DE5F3A"
+  ],
+  [
+   "0x3DE5F3C",
+   "0x3DE5F52"
+  ],
+  [
+   "0x3DE5F54",
+   "0x3DE5FAD"
+  ],
+  [
+   "0x3DE5FB0",
+   "0x3DE6009"
+  ],
+  [
+   "0x3DE600C",
+   "0x3DE6065"
+  ],
+  [
+   "0x3DE6068",
+   "0x3DE60C1"
+  ],
+  [
+   "0x3DE60C4",
+   "0x3DE611D"
+  ],
+  [
+   "0x3DE6120",
+   "0x3DE6139"
+  ],
+  [
+   "0x3DE613C",
+   "0x3DE6155"
+  ],
+  [
+   "0x3DE6158",
+   "0x3DE6171"
+  ],
+  [
+   "0x3DE6174",
+   "0x3DE618D"
+  ],
+  [
+   "0x3DE6190",
+   "0x3DE61A9"
+  ],
+  [
+   "0x3DE61AC",
+   "0x3DE6418"
+  ],
+  [
+   "0x43D4ECC",
+   "0x43D4F88"
+  ],
+  [
+   "0x449FF94",
+   "0x44A0178"
+  ],
+  [
+   "0x471FF6C",
+   "0x47201CE"
+  ],
+  [
+   "0x47201D0",
+   "0x4720208"
+  ],
+  [
+   "0x4850BD4",
+   "0x4850C09"
+  ],
+  [
+   "0x4850C0C",
+   "0x4850C41"
+  ],
+  [
+   "0x4850C44",
+   "0x4850C79"
+  ],
+  [
+   "0x4850C7C",
+   "0x4850CB1"
+  ],
+  [
+   "0x4850CB4",
+   "0x4850CE9"
+  ],
+  [
+   "0x4850CEC",
+   "0x4850D21"
+  ],
+  [
+   "0x4850D24",
+   "0x4850D59"
+  ],
+  [
+   "0x4850D5C",
+   "0x4850D91"
+  ],
+  [
+   "0x4850D94",
+   "0x4850DFB"
+  ],
+  [
+   "0x4850DFC",
+   "0x4850E2B"
+  ],
+  [
+   "0x4850E2C",
+   "0x4850E5B"
+  ],
+  [
+   "0x4850E5C",
+   "0x4850E8B"
+  ],
+  [
+   "0x4850E8C",
+   "0x4850EBB"
+  ],
+  [
+   "0x4850EBC",
+   "0x4850EEB"
+  ],
+  [
+   "0x4850EEC",
+   "0x4850F1B"
+  ],
+  [
+   "0x4850F1C",
+   "0x4850F57"
+  ],
+  [
+   "0x4850F58",
+   "0x4850F93"
+  ],
+  [
+   "0x4850F94",
+   "0x4850FAA"
+  ],
+  [
+   "0x4850FAC",
+   "0x4850FDD"
+  ],
+  [
+   "0x4850FE0",
+   "0x485100D"
+  ],
+  [
+   "0x4851010",
+   "0x485103D"
+  ],
+  [
+   "0x4851040",
+   "0x4851091"
+  ],
+  [
+   "0x4851094",
+   "0x48510C1"
+  ],
+  [
+   "0x48510C4",
+   "0x48510F1"
+  ],
+  [
+   "0x48510F4",
+   "0x4851121"
+  ],
+  [
+   "0x4851124",
+   "0x48511F1"
+  ],
+  [
+   "0x48511F4",
+   "0x4851245"
+  ],
+  [
+   "0x4851248",
+   "0x4851275"
+  ],
+  [
+   "0x4851278",
+   "0x48512A7"
+  ],
+  [
+   "0x48512A8",
+   "0x48512BE"
+  ],
+  [
+   "0x48512C0",
+   "0x4851302"
+  ],
+  [
+   "0x4851868",
+   "0x4851DF1"
+  ],
+  [
+   "0x4B37D08",
+   "0x4B37D31"
+  ],
+  [
+   "0x4B37D34",
+   "0x4B37D87"
+  ],
+  [
+   "0x4B37D88",
+   "0x4B37DB3"
+  ],
+  [
+   "0x4B37DB4",
+   "0x4B37DDE"
+  ],
+  [
+   "0x4B37DE0",
+   "0x4B37E0B"
+  ],
+  [
+   "0x4B37E0C",
+   "0x4B37E41"
+  ],
+  [
+   "0x4B37E44",
+   "0x4B37E79"
+  ],
+  [
+   "0x4B37E7C",
+   "0x4B37EAB"
+  ],
+  [
+   "0x4B37EAC",
+   "0x4B37EDB"
+  ],
+  [
+   "0x4B37EDC",
+   "0x4B37F0B"
+  ],
+  [
+   "0x4B37F0C",
+   "0x4B37F3B"
+  ],
+  [
+   "0x4B37F3C",
+   "0x4B37F69"
+  ],
+  [
+   "0x4B37F6C",
+   "0x4B37F99"
+  ],
+  [
+   "0x4B37F9C",
+   "0x4B38069"
+  ],
+  [
+   "0x4B3806C",
+   "0x4B38094"
+  ],
+  [
+   "0x4B38460",
+   "0x4B38520"
+  ],
+  [
+   "0x4B397FC",
+   "0x4B39837"
+  ],
+  [
+   "0x4B39838",
+   "0x4B39BA3"
+  ],
+  [
+   "0x4B39BA4",
+   "0x4B39BD3"
+  ],
+  [
+   "0x4B39BD4",
+   "0x4B39C72"
+  ],
+  [
+   "0x4B4FD10",
+   "0x4B4FEB7"
+  ],
+  [
+   "0x4B4FEB8",
+   "0x4B4FEF0"
+  ],
+  [
+   "0x4BAECE0",
+   "0x4BAF73C"
+  ],
+  [
+   "0x4E142AC",
+   "0x4E142FF"
+  ],
+  [
+   "0x4E14300",
+   "0x4E14353"
+  ],
+  [
+   "0x4E14354",
+   "0x4E143A7"
+  ],
+  [
+   "0x4E143A8",
+   "0x4E143FB"
+  ],
+  [
+   "0x4E143FC",
+   "0x4E14431"
+  ],
+  [
+   "0x4E14434",
+   "0x4E1444A"
+  ],
+  [
+   "0x4E1444C",
+   "0x4E1447B"
+  ],
+  [
+   "0x4E1447C",
+   "0x4E144AB"
+  ],
+  [
+   "0x4E144AC",
+   "0x4E144DB"
+  ],
+  [
+   "0x4E144DC",
+   "0x4E14509"
+  ],
+  [
+   "0x4E1450C",
+   "0x4E1453B"
+  ],
+  [
+   "0x4E1453C",
+   "0x4E1456B"
+  ],
+  [
+   "0x4E1456C",
+   "0x4E145BD"
+  ],
+  [
+   "0x4E14DB4",
+   "0x4E14DDC"
+  ],
+  [
+   "0x4E1631C",
+   "0x4E16359"
+  ],
+  [
+   "0x4E1635C",
+   "0x4E16399"
+  ],
+  [
+   "0x4E1639C",
+   "0x4E163D9"
+  ],
+  [
+   "0x4E163DC",
+   "0x4E16451"
+  ],
+  [
+   "0x4E16454",
+   "0x4E16491"
+  ],
+  [
+   "0x4E16494",
+   "0x4E164D1"
+  ],
+  [
+   "0x4E164D4",
+   "0x4E16511"
+  ],
+  [
+   "0x4E16514",
+   "0x4E16551"
+  ],
+  [
+   "0x4E16554",
+   "0x4E165F3"
+  ],
+  [
+   "0x4E165F4",
+   "0x4E1670C"
+  ],
+  [
+   "0x4FC6320",
+   "0x4FC6479"
+  ],
+  [
+   "0x4FC647C",
+   "0x4FC65D6"
+  ],
+  [
+   "0x54EA60C",
+   "0x54EA63B"
+  ],
+  [
+   "0x554A4B4",
+   "0x554A66C"
+  ],
+  [
+   "0x554CD24",
+   "0x554CEAC"
+  ],
+  [
+   "0x55503D0",
+   "0x55504DC"
+  ]
+ ]
+}
