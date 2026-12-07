@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.1 (unreleased)
+## 2.0.1 (2026-12-07)
 
 - `class_sites`: a constructor that copies an argument register between loading its vtable and storing it
   (`mov rcx, rdi`, as `EndChapterSelectMenu`'s does) no longer leaves `vtable` at 0.
