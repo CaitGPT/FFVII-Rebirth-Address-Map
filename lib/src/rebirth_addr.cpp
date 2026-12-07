@@ -1285,7 +1285,7 @@ uint32_t vtable_store(uint32_t fn) {
             int reg;
             if (!rip_insn(i, 0x8D, v, reg) || !in_sec(v, g_mod.rdata)) continue;
             // up to three instructions in between that leave the vtable's register alone: a
-            // member's address (lea r, [r + disp]) or a zeroed argument (xor r32, r32)
+            // member's address (lea r, [r + disp]), a zeroed argument (xor r32, r32) or a copied one
             uint32_t k = i + 7;
             for (int skip = 0; skip < 3 && in_img(k, 7); ++skip) {
                 const uint8_t* l = at(k);
@@ -1296,6 +1296,11 @@ uint32_t vtable_store(uint32_t fn) {
                     k += mod == 1 ? 4 : 7;
                 else if ((o[0] == 0x31 || o[0] == 0x33) && mod == 3 && ((o[1] >> 3) & 7) == (o[1] & 7) && dst != reg)
                     k += rex ? 3 : 2;
+                // an argument copied from another register (mov rcx, rdi), into any but the vtable's
+                else if (rex && (l[0] & 8) && mod == 3 &&
+                         ((o[0] == 0x8B && dst != reg) ||
+                          (o[0] == 0x89 && ((o[1] & 7) | ((l[0] & 1) ? 8 : 0)) != reg)))
+                    k += 3;
                 else
                     break;
             }

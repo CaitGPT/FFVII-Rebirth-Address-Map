@@ -181,6 +181,8 @@ static void run(const wchar_t* path, Build want) {
         struct { const char* cls; uint32_t steam, epic; } vt[] = {
             {"CanvasPanelSlot", 0x56EB618, 0x56EB628}, {"EndCanvasPanelSlot", 0x55EB048, 0x55EB048},
             {"SizeBoxSlot", 0x6846E50, 0x68467B8},     {"EndImage", 0x55EB2D0, 0x55EB2D0},
+            // its constructor copies an argument register (mov rcx, rdi) between the lea and the store
+            {"EndChapterSelectMenu", 0x65AE818, 0x65AECC8},
         };
         for (const auto& e : vt) {
             ClassSites c = class_sites(e.cls);

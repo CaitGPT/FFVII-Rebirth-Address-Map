@@ -29,7 +29,7 @@
 
 namespace REBIRTH_ADDR_NAMESPACE {
 
-constexpr int kVersionMajor = 2, kVersionMinor = 0, kVersionPatch = 0;
+constexpr int kVersionMajor = 2, kVersionMinor = 0, kVersionPatch = 1;
 
 // The builds whose code layout the library knows (for translate_steam_rva). Any other build is
 // Unknown and still resolves names by rule.

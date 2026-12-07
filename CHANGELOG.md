@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 (unreleased)
+
+- `class_sites`: a constructor that copies an argument register between loading its vtable and storing it
+  (`mov rcx, rdi`, as `EndChapterSelectMenu`'s does) no longer leaves `vtable` at 0.
+
 ## 2.0.0 (2026-12-07)
 
 - Any build: every name is found at runtime by a rule (the game's registration tables, a string, another entry or a
