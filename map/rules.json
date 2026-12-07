@@ -1,0 +1,491 @@
+{
+ "format": "rebirth-address-map/2",
+ "entries": [
+  {
+   "name": "ue.UObject.ProcessEvent",
+   "kind": "func",
+   "rule": "PF7 87 B0 00 00 00 00 00 40 00|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "ue.UObject.ProcessInternal",
+   "kind": "func",
+   "rule": "P48 8B CF 4C 8B 4B 78 4C 8B 43 28|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "ue.ProcessLocalScriptFunction",
+   "kind": "func",
+   "rule": "WNone|R|F|J48 8B 52 18 E8 ?? ?? ?? ??|@5",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "ue.UObject.CallFunctionByNameWithArguments",
+   "kind": "func",
+   "rule": "WBadProperty|R|F",
+   "why": "the function that references this string"
+  },
+  {
+   "name": "ue.UObject.ProcessConsoleExec",
+   "kind": "func",
+   "rule": "PC6 44 24 20 00 E8 ?? ?? ?? ?? 48 83 C4 38 C3|F|Xue.UObject.CallFunctionByNameWithArguments",
+   "why": "the small function that calls CallFunctionByNameWithArguments with bForceCallWithNonExec = false"
+  },
+  {
+   "name": "ue.StaticConstructObject_Internal",
+   "kind": "func",
+   "rule": "P48 89 74 24 48 48 89 5C 24 28 E8 ?? ?? ?? ??|@B",
+   "why": "the function called here"
+  },
+  {
+   "name": "ue.StaticFindObject",
+   "kind": "func",
+   "rule": "WOUTER=|R|F|JE8 ?? ?? ?? ?? 48 85 C0|@1",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "ue.StaticLoadObject",
+   "kind": "func",
+   "rule": "WObjectNotFound|R|F",
+   "why": "the function that references this string"
+  },
+  {
+   "name": "ue.FName.FName_TCHAR",
+   "kind": "func",
+   "rule": "WNear|R|F|JE8 ?? ?? ?? ?? 41 B8 01 00 00 00|@1",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "ue.FName.ToString",
+   "kind": "func",
+   "rule": "W%s_Object|R|F|JE8 ?? ?? ?? ?? 33 FF|@1",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "ue.FNamePool.Get",
+   "kind": "func",
+   "rule": "Eue.FNamePool|R|-3|?48 8D 05 ?? ?? ?? ?? 48 83 C4 28 C3|F",
+   "why": "the function that returns the name pool (lea rax, [pool]; add rsp, 28h; ret)"
+  },
+  {
+   "name": "ue.FNamePool",
+   "kind": "data",
+   "rule": "WDefault__|R|F|JEB ?? 48 8D 0D ?? ?? ?? ??|@5",
+   "why": "the global read at this instruction, in the function that references the string"
+  },
+  {
+   "name": "ue.FText.FText_FString",
+   "kind": "func",
+   "rule": "Eue.StaticLoadObject|J48 8D 4D B0 E8 ?? ?? ?? ?? 48 8B D0|@5",
+   "why": "the function that entry's function calls here"
+  },
+  {
+   "name": "ue.FReply.Handled",
+   "kind": "func",
+   "rule": "W%03d|R|F|J49 8B CD E8 ?? ?? ?? ??|@4",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "ue.IConsoleManager.Get",
+   "kind": "func",
+   "rule": "Wr.DumpingMovie|R|F",
+   "why": "the function that references this string"
+  },
+  {
+   "name": "ue.FlushAsyncLoading",
+   "kind": "func",
+   "rule": "P89 7C 24 28 45 33 C0 48 8B D5 48 8B CE|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "ue.AsyncLoaderThreadTls",
+   "kind": "data",
+   "rule": "SUnknown|R|F|J8B 0D ?? ?? ?? ?? FF 15 ?? ?? ?? ?? 48 8B E8|@2",
+   "why": "the global read at this instruction, in the function that references the string"
+  },
+  {
+   "name": "ue.GUObjectArray",
+   "kind": "data",
+   "rule": "P48 8B 05 ?? ?? ?? ?? 4A 89 3C F8 45 33 FF|F|JE8 ?? ?? ?? ?? 8B 05 ?? ?? ?? ??|@7",
+   "why": "the global read at this instruction, in the function found by its own bytes"
+  },
+  {
+   "name": "ue.GMalloc",
+   "kind": "data",
+   "rule": "Woss.PlatformOverride|R|F|J48 8B 0D ?? ?? ?? ??|@3",
+   "why": "the global read at this instruction, in the function that references the string"
+  },
+  {
+   "name": "game.save.SaveData",
+   "kind": "func",
+   "rule": "Wpt_Cid|R|F|JE8 ?? ?? ?? ?? 4C 8B E0|@1",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.save.RecordSet",
+   "kind": "func",
+   "rule": "P48 2B E0 45 33 DB 4C 39 1D ?? ?? ?? ?? 74 ??|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.party.PartyManager",
+   "kind": "func",
+   "rule": "PE8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 83 78 58 00|@1",
+   "why": "the function called here"
+  },
+  {
+   "name": "game.party.PartyBlock",
+   "kind": "func",
+   "rule": "P3C 04 73 ?? 0F B6 C0 48 8D 0C 98|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.party.UpdatePlayerParameter",
+   "kind": "func",
+   "rule": "Wpt_Cid|R|F",
+   "why": "the function that references this string"
+  },
+  {
+   "name": "game.request.Dtor",
+   "kind": "func",
+   "rule": "P48 8B D9 39 69 08 74 ?? 48 8B 09 48 85 C9|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.materia.TxCtor",
+   "kind": "func",
+   "rule": "PE8 ?? ?? ?? ?? 66 C7 44 24 20 00 01|@1",
+   "why": "the function called here"
+  },
+  {
+   "name": "game.materia.TxFill",
+   "kind": "func",
+   "rule": "P48 85 C0 74 ?? C4 C1 7C 10 40 7C|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.materia.TxCheck",
+   "kind": "func",
+   "rule": "P88 4C 24 30 48 8D 4C 24 30 E8 ?? ?? ?? ??|@A",
+   "why": "the function called here"
+  },
+  {
+   "name": "game.materia.TxEdit",
+   "kind": "func",
+   "rule": "PE8 ?? ?? ?? ?? 48 8D 95 68 0B 00 00|@1",
+   "why": "the function called here"
+  },
+  {
+   "name": "game.materia.TxRefresh",
+   "kind": "func",
+   "rule": "P48 2B E0 48 8B F9 32 DB 8A D3 48 8B CF|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.materia.TxCommit",
+   "kind": "func",
+   "rule": "P48 8B 02 C5 FC 10 04 01 8B 44 01 20|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.materia.TxDtor",
+   "kind": "func",
+   "rule": "P48 2B E0 48 8B D9 48 81 C1 D8 0B 00 00|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.gear.EquipWeapon",
+   "kind": "func",
+   "rule": "P88 4D 20 88 4D 30 89 4D 34 88 4D 38|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.gear.EquipArmor",
+   "kind": "func",
+   "rule": "P48 89 5D DC C6 45 E4 01 48 85 C0|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.gear.EquipAccessory",
+   "kind": "func",
+   "rule": "P48 89 45 1F 41 8B F8 8A DA 48 8B F1|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.gear.RemoveArmor",
+   "kind": "func",
+   "rule": "P33 D2 8B 7C 24 28 48 8B 74 24 20|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.gear.RemoveAccessory",
+   "kind": "func",
+   "rule": "P48 33 C4 48 89 45 3F 8A DA 48 8B F9|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.summon.Equip",
+   "kind": "func",
+   "rule": "P44 88 6D 70 44 88 AD 88 00 00 00|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.summon.Remove",
+   "kind": "func",
+   "rule": "P44 88 75 17 44 89 75 2B 44 88 75 2F|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.skill.BlockSet",
+   "kind": "func",
+   "rule": "P48 C1 E9 20 49 C1 E8 20 41 3B C8|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.skill.KeyLookup",
+   "kind": "func",
+   "rule": "P33 C0 C5 F8 77 48 8B 9C 24 80 00 00 00|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.ui.EquipWindow.vtable",
+   "kind": "rdata",
+   "rule": "WEndEquipWindow|R|-3|?48 8D 15|F|J48 89 44 24 48|-7|?48 8D 05|@3|C|L|@1|J48 8D 05&C7 ?? ?? ?? ?? 48 89 00&C0|1|@3|Tr",
+   "why": "InternalConstructor (StaticClass's 10th argument) calls the constructor, whose first rip-relative store into the object is the vtable"
+  },
+  {
+   "name": "game.ui.EquipWindow.KeyDown",
+   "kind": "func",
+   "rule": "P48 8B 8E 38 05 00 00 41 B1 05|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.ui.EquipWindow.RefreshCategories",
+   "kind": "func",
+   "rule": "P33 D2 66 44 89 A7 D7 07 00 00|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.ui.EquipWindow.RefreshCategories.SetItemCountCall",
+   "kind": "code",
+   "rule": "Egame.ui.EquipWindow.RefreshCategories|JBA 03 00 00 00|IE8 ?? ?? ?? ??|Zgame.ui.VirtualScrollBox.SetItemCountNative",
+   "why": "its call to SetItemCount's native with a count of 3 (mov edx, 3): the categories"
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.SetItemCountNative",
+   "kind": "func",
+   "rule": "WEndVirtualScrollBox|R|-3|?48 8D 15|F|J4C 8D 0D|@3|J48 8D 05&C7|@3|Tr|N|KnSetItemCount|+8|*|C|L|@1",
+   "why": "the last call in EndVirtualScrollBox's SetItemCount exec thunk (the native it wraps)"
+  },
+  {
+   "name": "game.ui.EquipWindow.Natives",
+   "kind": "rdata",
+   "rule": "WEndEquipWindow|R|-3|?48 8D 15|F|J4C 8D 0D|@3|J48 8D 05&C7|@3|Tr|N",
+   "why": "the {name, exec} table StaticRegisterNatives (StaticClass's 4th argument) loads"
+  },
+  {
+   "name": "game.ui.EquipWindow.StaticClassLoad",
+   "kind": "code",
+   "rule": "WEndEquipWindow|R|-3|?48 8D 15|F|I48 8B 05",
+   "why": "StaticClass of the class registered as EndEquipWindow (its UTF-16 name passed in rdx); its first load of the class global"
+  },
+  {
+   "name": "game.ui.EquipWindow.StaticClass",
+   "kind": "data",
+   "rule": "WEndEquipWindow|R|-3|?48 8D 15|F|I48 8B 05|@3",
+   "why": "the class global StaticClass reads"
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipCategorySetupItem",
+   "kind": "func",
+   "rule": "Egame.ui.EquipWindow.Natives|KnOnEquipCategorySetupItem|+8|*",
+   "why": "the exec thunk named OnEquipCategorySetupItem in the class's natives table"
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipCategorySelectedIndexChanged",
+   "kind": "func",
+   "rule": "Egame.ui.EquipWindow.Natives|KnOnEquipCategorySelectedIndexChanged|+8|*",
+   "why": "the exec thunk named OnEquipCategorySelectedIndexChanged in the class's natives table"
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipCategoryPressedItem",
+   "kind": "func",
+   "rule": "Egame.ui.EquipWindow.Natives|KnOnEquipCategoryPressedItem|+8|*",
+   "why": "the exec thunk named OnEquipCategoryPressedItem in the class's natives table"
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipIdListSetupItem",
+   "kind": "func",
+   "rule": "Egame.ui.EquipWindow.Natives|KnOnEquipIdListSetupItem|+8|*",
+   "why": "the exec thunk named OnEquipIdListSetupItem in the class's natives table"
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipIdListSelectedIndexChanged",
+   "kind": "func",
+   "rule": "Egame.ui.EquipWindow.Natives|KnOnEquipIdListSelectedIndexChanged|+8|*",
+   "why": "the exec thunk named OnEquipIdListSelectedIndexChanged in the class's natives table"
+  },
+  {
+   "name": "game.ui.EquipWindow.execOnEquipIdListPressedItem",
+   "kind": "func",
+   "rule": "Egame.ui.EquipWindow.Natives|KnOnEquipIdListPressedItem|+8|*",
+   "why": "the exec thunk named OnEquipIdListPressedItem in the class's natives table"
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.SetPadding.Function",
+   "kind": "data",
+   "rule": "WEndVirtualScrollBox|R|-3|?48 8D 15|F|Q|+20|*|KfSetPadding|*|I48 8D 15|V@3+28=10/8|+7|?48 8D 0D|@3",
+   "why": "EndVirtualScrollBox.SetPadding in the class's function link info: its Z_Construct_UFunction's cached UFunction* (FFunctionParams checked: the name, ParmsSize 16)"
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.SetDesiredCount.Function",
+   "kind": "data",
+   "rule": "WEndVirtualScrollBox|R|-3|?48 8D 15|F|Q|+20|*|KfSetDesiredCount|*|I48 8D 15|V@3+28=4/8|+7|?48 8D 0D|@3",
+   "why": "EndVirtualScrollBox.SetDesiredCount in the class's function link info: its Z_Construct_UFunction's cached UFunction* (FFunctionParams checked: the name, ParmsSize 4)"
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.GetChildAt.Function",
+   "kind": "data",
+   "rule": "WEndVirtualScrollBox|R|-3|?48 8D 15|F|Q|+20|*|KfGetChildAt|*|I48 8D 15|V@3+28=10/8|+7|?48 8D 0D|@3",
+   "why": "EndVirtualScrollBox.GetChildAt in the class's function link info: its Z_Construct_UFunction's cached UFunction* (FFunctionParams checked: the name, ParmsSize 16)"
+  },
+  {
+   "name": "game.ui.TextBlock.SetText.Function",
+   "kind": "data",
+   "rule": "WEndTextBlock|R|-3|?48 8D 15|F|Q|+20|*|KfSetText|*|I48 8D 15|V@3+28=10/8|+7|?48 8D 0D|@3",
+   "why": "EndTextBlock.SetText in the class's function link info: its Z_Construct_UFunction's cached UFunction* (FFunctionParams checked: the name, ParmsSize 16)"
+  },
+  {
+   "name": "game.ui.ImageSet.SetSelectedIndex.Function",
+   "kind": "data",
+   "rule": "WEndImageSet|R|-3|?48 8D 15|F|Q|+20|*|KfSetSelectedIndex|*|I48 8D 15|V@3+28=4/8|+7|?48 8D 0D|@3",
+   "why": "EndImageSet.SetSelectedIndex in the class's function link info: its Z_Construct_UFunction's cached UFunction* (FFunctionParams checked: the name, ParmsSize 4)"
+  },
+  {
+   "name": "game.ui.Widget.SetVisibility.Function",
+   "kind": "data",
+   "rule": "WWidget|R|-3|?48 8D 15|F|Q|+20|*|KfSetVisibility|*|I48 8D 15|V@3+28=1/8|+7|?48 8D 0D|@3",
+   "why": "Widget.SetVisibility in the class's function link info: its Z_Construct_UFunction's cached UFunction* (FFunctionParams checked: the name, ParmsSize 1)"
+  },
+  {
+   "name": "game.ui.Widget.SetRenderScale.Function",
+   "kind": "data",
+   "rule": "WWidget|R|-3|?48 8D 15|F|Q|+20|*|KfSetRenderScale|*|I48 8D 15|V@3+28=8/8|+7|?48 8D 0D|@3",
+   "why": "Widget.SetRenderScale in the class's function link info: its Z_Construct_UFunction's cached UFunction* (FFunctionParams checked: the name, ParmsSize 8)"
+  },
+  {
+   "name": "game.ui.Widget.SetRenderTransformPivot.Function",
+   "kind": "data",
+   "rule": "WWidget|R|-3|?48 8D 15|F|Q|+20|*|KfSetRenderTransformPivot|*|I48 8D 15|V@3+28=8/8|+7|?48 8D 0D|@3",
+   "why": "Widget.SetRenderTransformPivot in the class's function link info: its Z_Construct_UFunction's cached UFunction* (FFunctionParams checked: the name, ParmsSize 8)"
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.SetItemCount.Function",
+   "kind": "data",
+   "rule": "WEndVirtualScrollBox|R|-3|?48 8D 15|F|Q|+20|*|KfSetItemCount|*|I48 8D 15|V@3+28=4/8|+7|?48 8D 0D|@3",
+   "why": "EndVirtualScrollBox.SetItemCount in the class's function link info: its Z_Construct_UFunction's cached UFunction* (FFunctionParams checked: the name, ParmsSize 4)"
+  },
+  {
+   "name": "game.ui.VirtualScrollBox.RefreshItems.Function",
+   "kind": "data",
+   "rule": "WEndVirtualScrollBox|R|-3|?48 8D 15|F|Q|+20|*|KfRefreshItems|*|I48 8D 15|V@3+28=0/8|+7|?48 8D 0D|@3",
+   "why": "EndVirtualScrollBox.RefreshItems in the class's function link info: its Z_Construct_UFunction's cached UFunction* (FFunctionParams checked: the name, ParmsSize 0)"
+  },
+  {
+   "name": "game.fieldload.PauseTick",
+   "kind": "func",
+   "rule": "P48 2B E0 48 8B F9 8B 49 18 83 E9 01|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.save.IsSaveBusy",
+   "kind": "func",
+   "rule": "SEndBackup|R|F|J74 ?? E8 ?? ?? ?? ?? 84 C0|@3",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.fieldload.Root",
+   "kind": "data",
+   "rule": "Egame.fieldload.PauseTick|J0F 85 ?? ?? ?? ?? 48 8B 15 ?? ?? ?? ??|@9",
+   "why": "the global read by that entry's function, at this instruction"
+  },
+  {
+   "name": "game.flow.SetFlag",
+   "kind": "func",
+   "rule": "S0005-TITLB|R|F|JB1 05 E8 ?? ?? ?? ??|@3",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.flow.FireRestart",
+   "kind": "func",
+   "rule": "S0005-TITLB|R|F|JB1 05 E8 ?? ?? ?? ?? E8 ?? ?? ?? ??|@8",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.fieldload.F",
+   "kind": "func",
+   "rule": "Wnbsp|R|F|J33 C9 E8 ?? ?? ?? ??|@3",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.pause.Hide",
+   "kind": "func",
+   "rule": "Egame.fieldload.PauseTick|J33 D2 48 8B CF E8 ?? ?? ?? ??|@6",
+   "why": "the function that entry's function calls here"
+  },
+  {
+   "name": "game.Manager",
+   "kind": "data",
+   "rule": "Egame.fieldload.PauseTick|JE8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ??|@8",
+   "why": "the global read by that entry's function, at this instruction"
+  },
+  {
+   "name": "game.fieldload.S",
+   "kind": "func",
+   "rule": "Wecide_ok|R|F|J84 C0 75 ?? E8 ?? ?? ?? ??|@5",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.fieldload.FieldReset",
+   "kind": "func",
+   "rule": "S0005-TITLB|R|F|JE8 ?? ?? ?? ?? 48 8B 0B B2 01|@1",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.save.LoadRequest",
+   "kind": "func",
+   "rule": "SstfLoadSaveData|R|F|J33 D2 E8 ?? ?? ?? ??|@3",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.action.RunActionOnLane",
+   "kind": "func",
+   "rule": "Wesume|R|F|J41 B0 09 33 D2 E8 ?? ?? ?? ??|@6",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.action.RunActionOnLaneName",
+   "kind": "func",
+   "rule": "P40 8A F2 48 8B D9 48 8B D1 49 8B F8|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.action.LaneTable",
+   "kind": "data",
+   "rule": "P41 80 F8 3D 0F 84 ?? ?? ?? ?? 45 0F B6 C0|F|J48 8D 05 ?? ?? ?? ??|@3",
+   "why": "the global read at this instruction, in the function found by its own bytes"
+  },
+  {
+   "name": "game.difficulty.GetDifficulty",
+   "kind": "func",
+   "rule": "Wstom|R|F|JE8 ?? ?? ?? ?? 3C 02|@1",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.difficulty.PlayerHard",
+   "kind": "data",
+   "rule": "P80 3D ?? ?? ?? ?? 00 75 ?? 8A 40 20 C3|@2,1",
+   "why": "the global read by this instruction"
+  }
+ ]
+}

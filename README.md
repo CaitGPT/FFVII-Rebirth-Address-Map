@@ -1,7 +1,8 @@
-# Address map for FINAL FANTASY VII REBIRTH 1.005 (Steam and Epic Games Store)
+# Address map for FINAL FANTASY VII REBIRTH (any build, Steam and Epic Games Store)
 
-A named map of game functions and globals for the Steam and Epic Games Store copies of FINAL FANTASY VII REBIRTH
-1.005, and a small C++ library that lets a native (DLL) mod find them on either copy.
+A named map of game functions and globals for FINAL FANTASY VII REBIRTH, and a small C++ library that lets a native
+(DLL) mod find them at runtime on any copy of the game: Steam or Epic Games Store, 1.005, 1.004 and later patches. It
+holds no per-build addresses.
 
 It is for authors of native mods. Players install nothing: a mod compiles the library in.
 
@@ -10,21 +11,40 @@ reviewing the work.
 
 ## Why
 
-The two copies of 1.005 hold the same code, linked in a slightly different order. Most functions sit at a different
-address on Epic: code moves in 32 runs of constant offset (0 to +0x1CC), and globals move one by one. A mod that
-hard-codes Steam addresses reads and writes the wrong places on Epic.
+Hard-coded addresses break twice: the Steam and Epic copies of 1.005 link the same code in a different order, and
+every patch moves everything again. A mod that asks by name keeps working as long as the thing it names is still
+there.
+
+## How it works
+
+Every name in the map has a rule: a short program that finds the address in the running exe from things a patch is
+unlikely to change, and checks what it finds on the way.
+
+- **Reflected classes and functions go by the game's own registration tables.** Each class registers its name, its
+  table of native functions, its function list with each function's parameter size, and its constructor, which stores
+  the vtable. The library reads those tables by name.
+- **Everything else** goes by a string the code uses, by another entry (a call from or to it, a global it reads) or by
+  a short byte pattern of at most 16 bytes, with the address read from the instruction that uses it.
+- A rule must end on exactly one candidate, and each kind of entry is checked (a function must start a function, a
+  global must be in `.data`). Otherwise the name gets a `Status` with a reason, and no address. It refuses rather than
+  guesses.
+- It reads the exe image only (code, `.rdata`, `.pdata`), so it works at DLL start, before the engine has made any
+  objects. All names resolve together the first time you ask, in a few passes over the image, and are cached.
+
+The rule language is in [docs/RULES.md](docs/RULES.md).
 
 ## What is in it
 
-- `lib/include/rebirth_addr.h`, `lib/src/rebirth_addr.cpp`, `lib/src/rebirth_addr_map.inc`: the library (C++17,
-  Windows SDK only). Add the two `.cpp`/`.inc` files and the header to your mod.
-- `map/ff7rebirth-1.005.v1.json`: the map. 78 named entries (engine and game functions, code sites, globals,
-  vtables), each with its Steam and Epic RVA and a check. The `.inc` is generated from it.
-- `data/catalog.json`: the source list the map is built from.
-- `tools/`: the matcher and generators (Python 3.13 with `capstone` and `numpy`). They rebuild the map from your own
-  copies of the two exes, and write expected-bytes tables for porting.
-- `docs/PORTING.md`: porting a mod that hard-codes Steam 1.005 addresses.
-- `lib/tests/map_test.cpp`, `lib/Build-Test.ps1`: the offline test.
+- `lib/include/rebirth_addr.h`, `lib/src/rebirth_addr.cpp`, `lib/src/rebirth_addr_rules.inc`,
+  `lib/src/rebirth_addr_layout.inc`: the library (C++17, Windows SDK only). Put the four files in one folder of your
+  mod, or keep this layout.
+- `map/rules.json`: one rule per name. The `.inc` files are generated from it.
+- `map/ff7rebirth-1.005.v1.json`: every entry's address on the Steam and Epic 1.005 exes. The library does not use
+  them; they are the test oracle, and the Steam-to-Epic code layout for `translate_steam_rva`.
+- `tools/`: Python 3.13 (`capstone`, `numpy`) for writing and checking rules, and the 1.0 matcher that built the
+  1.005 map.
+- `docs/RULES.md`, `docs/PORTING.md`: the rule language, and porting a mod that hard-codes addresses.
+- `lib/tests/`, `lib/Build-Test.ps1`: the offline test, and `rule_eval` for trying rules.
 
 ## Using it
 
@@ -39,43 +59,62 @@ if (!pe) {
 InstallDetour(pe.address, &MyProcessEvent);
 ```
 
-- `current_build()` tells the copies apart by the running exe's PE header (timestamp, SizeOfImage, size of
-  `.text`), not by its folder or launcher.
-- `resolve(name)` returns an address only after checking it in memory. A function or code site must match its check
-  pattern; a global must be read by the instruction the map names; a table's first pointer must point where the map
-  says. Otherwise you get a `Status` with a reason, and no address.
-- A function that starts with a jump (another mod's detour) is `CheckFailed` unless you pass `allow_hooked = true`.
-  Pass it only when you call the function, never when you hook or patch it.
-- `resolve_or_scan(name, pattern)` falls back to a pattern scan when the build is unknown or the name is missing.
-  A scan returns a hit only when the pattern matches exactly once in `.text`.
-- `translate_steam_rva(rva, expected_pattern)` ports a hard-coded Steam 1.005 code address to the running copy,
-  after checking that the bytes there match what your mod expects. See `docs/PORTING.md`.
+- `resolve(name)` returns a checked address, or a `Status` and a reason. A function that starts with a jump (another
+  mod's detour) is `CheckFailed` unless you pass `allow_hooked = true`. Pass it only when you call the function, never
+  when you hook or patch it.
+- `resolve_all(&ms)` resolves every name now and says how long it took. Log it once.
+- `run_rule(rule)` and `run_rules(rules, n, out)` run your own rules, for names the map does not have.
+- `resolve_or_scan(name, pattern)` and `scan(pattern)` fall back to a plain pattern scan; a scan returns a hit only
+  when the pattern matches exactly once in `.text`.
+- Reflection, by name, from the image: `class_sites("EndEquipWindow")` gives a native class's StaticClass, class
+  global, natives table, function list, constructor and vtable; `native(cs, "Name")` a native function's exec;
+  `function(cs, "Name")` a function's constructor, cached `UFunction*` global and parameter size;
+  `natives_with(names)` and `link_info_with(names)` find a table by names only one class has.
+  A class's vtable is its own: most of the game's widgets are `End*` subclasses of the UMG classes (an
+  `EndCanvasPanelSlot`, not a `CanvasPanelSlot`), so ask for the class the objects really have.
+- Live objects, once the engine runs: `live_find_class`, `live_find_function`, `live_property_offset` (native and
+  Blueprint classes), `live_name`. Names compare in full, number suffix included (`Image_68`). The first lookup of a
+  class walks the object array; later ones reuse it after checking it again. Every pointer is checked before it is
+  read.
+- `current_build()` names the Steam and Epic 1.005 exes (by PE header) and says `Unknown` for any other; names resolve
+  either way. `translate_steam_rva(rva, expected_pattern)` ports a hard-coded Steam 1.005 code address to the Epic
+  1.005 copy; it works on those two builds only. See `docs/PORTING.md`.
 - `pattern_at` and `bytes_are` check bytes again just before a write. Nothing in the library writes game memory.
+- Two copies of the library in one DLL (yours and one inside a static library you link) must use different
+  namespaces: define `REBIRTH_ADDR_NAMESPACE` (for example `/DREBIRTH_ADDR_NAMESPACE=mymod_addr`).
 
-Entry names are listed in `map/ff7rebirth-1.005.v1.json`. `ue.*` are engine names; `game.*` are descriptive names
-for game code (the game ships no symbols).
+Entry names are listed in `map/rules.json`. `ue.*` are engine names; `game.*` are descriptive names for game code (the
+game ships no symbols).
 
 ## Tested
 
-- Offline: `lib/Build-Test.ps1` maps both real exes into memory with relocations applied and runs 336 checks
-  (`/W4 /WX`). All 78 entries resolve on both copies, values agree with independent sources (UE4SS logs, older
-  hand-made per-copy tables), the portable patterns find the right address on an unknown build, a Steam code address translates to the Epic
-  one, and the refusals
-  work (changed byte, detour jump, wrong global, corrupted vtable pointer, ambiguous or absent patterns, unknown
-  build).
-- In the game, on both copies (December 2026): a port of our Boss Rematch mod's native helper, asking for 13
-  names. On each copy a full rematch ran (start, a won fight, return to the field) with no fault.
+- Offline: `lib/Build-Test.ps1` maps the Steam and Epic 1.005 exes into memory with relocations applied and checks
+  that every rule gives the known address on both (`/W4 /WX`). It also checks the refusals: a detour jump, a renamed
+  class, a corrupted vtable, rules that match nothing or too much, and an exe with an unknown build stamp (all names
+  still resolve).
+- Across builds: every name resolves, and to the right place, on seven builds: the Steam builds of 2025-01-23
+  (launch), 2025-02-03, 2025-02-14, 2025-03-06, 2025-11-04 and 2026-06-03 (1.005), and Epic 1.005. On the older
+  builds "the right place" is where independent rules agree (see [docs/RULES.md](docs/RULES.md)), or, for two
+  entries, a function read by hand against its 1.005 shape.
+- Coverage: 21 names go by the game's registration tables (15 directly, 6 through another such entry), 24 by a
+  string (2 through another entry), 36 by a pattern of at most 16 bytes (4 through another entry). The pattern ones
+  are the likeliest to need a new rule after a patch.
+- Speed: all names in about a quarter of a second on one core (three passes over the image).
+- In the game (Steam and Epic 1.005, through a test-only UE4SS mod): every name agrees with the known address, and
+  the reflection and live lookups agree with UE4SS for seven native classes, twelve Blueprint widget classes and every
+  object name. See the changelog for each release.
 
 ## Limits
 
-- **1.005 only.** A game update needs a new map and a rebuild of each mod that uses it.
-- **It does not fix other mods.** A DLL with fixed Steam addresses keeps using them on Epic until its author
-  switches to names or translation.
-- **Globals go by name.** `translate_steam_rva` covers code only. If you need a global the map doesn't have, open
-  an issue with its Steam RVA and the instruction that reads it.
-- **Byte-identical copies of a function** (about 7,000) have no single answer and are not in the map.
-- **Struct offsets, vtable slot indices and calling conventions** are the same on both copies (same code), but the
-  library does not check them.
+- **A future patch is still a future patch.** The rules hold on every Steam build from launch to 1.005, but a patch can
+  still change a function enough that its rule no longer finds it. Then that name returns `NotFound` or `Ambiguous` with a reason, the mod switches that
+  feature off, and the rule needs updating. A rule that still ends on one candidate on a changed build is checked for
+  its kind, but the library cannot know that the function still means the same thing.
+- **Engine layouts are assumed.** The live functions assume Unreal Engine 4.26 object layouts and this game's
+  name-pool layout. A wrong layout gives no match, never a bad read.
+- **It does not fix other mods.** A DLL with fixed addresses keeps using them until its author switches to names.
+- **Struct offsets, vtable slot indices and calling conventions** are yours to check. Rules that pick a vtable slot
+  check what the slot's function does (for example, which entry it calls), not its index alone.
 - **Hooks from other mods:** it reports them; it can't make two detours on one function cooperate.
 
 ## Building the test
@@ -85,34 +124,16 @@ for game code (the game ships no symbols).
 ```
 
 It needs Visual Studio 2022 (or its Build Tools) with the C++ workload, and reads the exes from disk; the game does
-not run.
-
-## Rebuilding the map
-
-Set `REBIRTH_STEAM_EXE` and `REBIRTH_EPIC_EXE` to the two exes, then, from `tools/`, with a work folder outside the
-repo:
-
-```powershell
-py -3.13 -m pip install -r requirements.txt
-py -3.13 features.py steam WORK\steam.pkl
-py -3.13 features.py epic WORK\epic.pkl
-py -3.13 match.py WORK
-py -3.13 vtables.py WORK
-py -3.13 refine.py WORK
-py -3.13 map_v1.py WORK
-```
-
-`map_v1.py` refuses to build if any catalog entry maps below high confidence or is a byte-identical copy. The scripts
-lower their own priority.
+not run. Writing and checking rules is in [docs/RULES.md](docs/RULES.md).
 
 ## What it contains, and what it doesn't
 
-Names, addresses, and check patterns of at most 16 bytes with relocatable fields wildcarded. No game code, no
-executables, no dumps of game data. It reads only the running game's own memory and exe header: it does not touch
-launchers, store DRM, Epic Online Services or saves.
+Names, strings, and patterns of at most 16 bytes with relocatable fields wildcarded. No game code, no executables, no
+dumps of game data. It reads only the running game's own memory: it does not touch launchers, store DRM, Epic Online
+Services or saves.
 
 ## Credits and licence
 
-- The FName constructor pattern comes from UE4SS's `FName_Constructor.lua`
+- The FName constructor pattern in the 1.0 map comes from UE4SS's `FName_Constructor.lua`
   ([RE-UE4SS](https://github.com/UE4SS-RE/RE-UE4SS), MIT).
 - MIT licence: see [LICENSE](LICENSE).

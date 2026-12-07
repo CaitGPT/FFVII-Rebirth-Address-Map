@@ -1,7 +1,13 @@
 # Porting a mod that hard-codes Steam 1.005 addresses
 
-This is for a native mod written against the Steam copy of 1.005 with fixed RVAs. The goal is the same mod working on
-the Epic Games Store copy, with no Epic address written by hand and the Steam path unchanged.
+This is for a native mod written against the Steam copy of 1.005 with fixed RVAs.
+
+**The lasting fix is names.** Ask for every address with `resolve(name)` (or your own rule with `run_rule`, see
+[RULES.md](RULES.md)) and the mod works on any build: Steam, Epic, 1.004 and later patches. If the map lacks a name you
+need, open an issue with its Steam 1.005 RVA and what it is, or write a rule.
+
+The steps below are the quick bridge: the same mod working on the Epic Games Store copy of 1.005, with no Epic address
+written by hand and the Steam path unchanged. They do not help on any other build.
 
 ## 1. Tell the copies apart
 
@@ -9,7 +15,7 @@ the Epic Games Store copy, with no Epic address written by hand and the Steam pa
 switch (rebirth_addr::current_build()) {
 case rebirth_addr::Build::Steam_1_005: /* your existing addresses */ break;
 case rebirth_addr::Build::Epic_1_005:  /* translate them (below) */ break;
-default: Log("Unknown game build: mod inactive."); return false;
+default: /* not 1.005: only names work here */ break;
 }
 ```
 
@@ -78,11 +84,11 @@ Steam bytes.
 ## 5. Globals and vtable slots: by name
 
 `translate_steam_rva` covers code only; globals move one by one. Use `resolve("ue.GUObjectArray")` and the other
-names in `map/ff7rebirth-1.005.v1.json`. If one you need is missing, open an issue with its Steam RVA and an
-instruction that reads it.
+names in `map/rules.json`. If one you need is missing, open an issue with its Steam RVA and an instruction that reads
+it.
 
-A slot entry is checked by reading the pointer currently in the slot. **Resolve slots before you write them**: after
-your write, `resolve()` returns `CheckFailed`.
+For a reflected class, `class_sites("ClassName").vtable` gives its vtable from the class's own constructor; read the
+slot you need from it. **Resolve before you write a slot**: rules that read a slot see your pointer afterwards.
 
 ## 6. Functions another mod has hooked
 
