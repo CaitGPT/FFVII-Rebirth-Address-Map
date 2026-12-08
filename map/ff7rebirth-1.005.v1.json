@@ -265,7 +265,7 @@
   {
    "name": "ue.FlushAsyncLoading",
    "kind": "func",
-   "source": "Junon Colosseum and an unreleased mod (proven in the game on both copies)",
+   "source": "Junon Colosseum, Mastering Materia and another of our mods (proven in the game on both copies)",
    "method": "masked",
    "builds": {
     "steam-1.005": {
@@ -281,7 +281,7 @@
   {
    "name": "ue.AsyncLoaderThreadTls",
    "kind": "data",
-   "source": "Junon Colosseum and an unreleased mod: FlushAsyncLoading reads the TLS slot index at +0xAC",
+   "source": "Junon Colosseum, Mastering Materia and another of our mods: FlushAsyncLoading reads the TLS slot index at +0xAC",
    "method": "xref-votes",
    "builds": {
     "steam-1.005": {
@@ -347,7 +347,7 @@
   {
    "name": "game.save.SaveData",
    "kind": "func",
-   "source": "an unreleased mod (proven in the game)",
+   "source": "Materia Loadouts and Mastering Materia (proven in the game)",
    "method": "leaf-call-votes",
    "builds": {
     "steam-1.005": {
@@ -1423,6 +1423,54 @@
      "via_len": "0x7",
      "via_disp_at": "0x2",
      "via_check": "80 3D ?? ?? ?? ?? 00"
+    }
+   }
+  },
+  {
+   "name": "game.item.AddItemByKey",
+   "kind": "func",
+   "source": "Mastering Materia (proven in the game on Epic; found there by its own pattern); read by hand on both copies (adds count of the item named by an FName key, as shops, chests and rewards do; a Materia gets a new copy record)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x18BA378",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 45 33 C0"
+    },
+    "epic-1.005": {
+     "rva": "0x18BA388",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 45 33 C0"
+    }
+   }
+  },
+  {
+   "name": "game.materia.FreeRecordCount",
+   "kind": "func",
+   "source": "Mastering Materia (proven in the game on Epic; found there by its own pattern); read by hand on both copies (free Materia records; at 0 the game's add removes an unequipped Materia to make room)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D83F40",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x3D83F8C",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.options.MaxMateriaLevels",
+   "kind": "func",
+   "source": "Mastering Materia (proven in the game on Epic; found there by its own pattern); read by hand on both copies (true while Streamlined Progression's Max Materia Levels switch is on)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3D81A54",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x3D81AA0",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
     }
    }
   }

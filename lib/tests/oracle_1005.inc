@@ -84,4 +84,7 @@ static const OracleEntry kOracle[] = {
     {"game.action.LaneTable", 0x8FEF240, 0x8FEF240},
     {"game.difficulty.GetDifficulty", 0xC215E8, 0xC215E8},
     {"game.difficulty.PlayerHard", 0x7039745, 0x7039785},
+    {"game.item.AddItemByKey", 0x18BA378, 0x18BA388},
+    {"game.materia.FreeRecordCount", 0x3D83F40, 0x3D83F8C},
+    {"game.options.MaxMateriaLevels", 0x3D81A54, 0x3D81AA0},
 };

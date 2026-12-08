@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0 (2026-12-08)
+
+- New entries, from our Mastering Materia mod: `game.item.AddItemByKey` (adds a count of the item an FName key names,
+  as shops, chests and rewards do; a Materia gets a new copy record), `game.materia.FreeRecordCount` (free Materia
+  records; at 0 the game's add removes an unequipped Materia to make room) and `game.options.MaxMateriaLevels`
+  (whether Streamlined Progression's Max Materia Levels switch is on). 84 names.
+- `game.options.MaxMateriaLevels` resolves on 1.005 only, and `game.materia.FreeRecordCount` on 1.004 and 1.005; on
+  older builds they return `NotFound`. Every other name still resolves on all seven builds.
+- Sources: `game.save.SaveData` and the async loader entries name the released mods that use them.
+
 ## 2.0.1 (2026-12-07)
 
 - `class_sites`: a constructor that copies an argument register between loading its vtable and storing it

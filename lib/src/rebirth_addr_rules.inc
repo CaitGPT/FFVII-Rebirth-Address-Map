@@ -84,4 +84,7 @@ static const Entry kEntries[] = {
     {"game.action.LaneTable", Kind::Global, "P41 80 F8 3D 0F 84 ?? ?? ?? ?? 45 0F B6 C0|F|J48 8D 05 ?? ?? ?? ??|@3"},
     {"game.difficulty.GetDifficulty", Kind::Function, "Wstom|R|F|JE8 ?? ?? ?? ?? 3C 02|@1"},
     {"game.difficulty.PlayerHard", Kind::Global, "P80 3D ?? ?? ?? ?? 00 75 ?? 8A 40 20 C3|@2,1"},
+    {"game.item.AddItemByKey", Kind::Function, "SQuest|R|F|JE8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B C8|@1"},
+    {"game.materia.FreeRecordCount", Kind::Function, "P45 3B C2 73 ?? 41 8B C8 8D 50 01|F"},
+    {"game.options.MaxMateriaLevels", Kind::Function, "P48 85 C0 74 ?? B2 07 48 8B C8 48 83 C4 28|F"},
 };

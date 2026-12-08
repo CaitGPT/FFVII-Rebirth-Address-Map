@@ -486,6 +486,24 @@
    "kind": "data",
    "rule": "P80 3D ?? ?? ?? ?? 00 75 ?? 8A 40 20 C3|@2,1",
    "why": "the global read by this instruction"
+  },
+  {
+   "name": "game.item.AddItemByKey",
+   "kind": "func",
+   "rule": "SQuest|R|F|JE8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B C8|@1",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.materia.FreeRecordCount",
+   "kind": "func",
+   "rule": "P45 3B C2 73 ?? 41 8B C8 8D 50 01|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.options.MaxMateriaLevels",
+   "kind": "func",
+   "rule": "P48 85 C0 74 ?? B2 07 48 8B C8 48 83 C4 28|F",
+   "why": "the function holding these bytes (B2 07: the switch's option index)"
   }
  ]
 }

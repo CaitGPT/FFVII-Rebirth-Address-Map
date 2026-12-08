@@ -95,14 +95,19 @@ game ships no symbols).
 - Across builds: every name resolves, and to the right place, on seven builds: the Steam builds of 2025-01-23
   (launch), 2025-02-03, 2025-02-14, 2025-03-06, 2025-11-04 and 2026-06-03 (1.005), and Epic 1.005. On the older
   builds "the right place" is where independent rules agree (see [docs/RULES.md](docs/RULES.md)), or, for two
-  entries, a function read by hand against its 1.005 shape.
-- Coverage: 21 names go by the game's registration tables (15 directly, 6 through another such entry), 24 by a
-  string (2 through another entry), 36 by a pattern of at most 16 bytes (4 through another entry). The pattern ones
+  entries, a function read by hand against its 1.005 shape. Two exceptions, both `NotFound` rather than a wrong
+  address: `game.options.MaxMateriaLevels` resolves on 1.005 only (Streamlined Progression's switches first appear
+  in that build), and `game.materia.FreeRecordCount` on 1.004 and 1.005 (earlier builds have a differently shaped
+  function that we have not confirmed).
+- Coverage: 21 names go by the game's registration tables (15 directly, 6 through another such entry), 25 by a
+  string (2 through another entry), 38 by a pattern of at most 16 bytes (4 through another entry). The pattern ones
   are the likeliest to need a new rule after a patch.
 - Speed: all names in about a quarter of a second on one core (three passes over the image).
-- In the game (Steam and Epic 1.005, through a test-only UE4SS mod): every name agrees with the known address, and
+- In the game (Steam and Epic 1.005, through a test-only UE4SS mod): every 2.0 name agrees with the known address, and
   the reflection and live lookups agree with UE4SS for seven native classes, twelve Blueprint widget classes and every
-  object name. See the changelog for each release.
+  object name. The three names added in 2.1.0 were used in the game by our Mastering Materia mod on Epic 1.005,
+  found there by its own longer patterns, which give the same addresses as these rules. See the changelog for each
+  release.
 
 ## Limits
 
