@@ -95,19 +95,21 @@ game ships no symbols).
 - Across builds: every name resolves, and to the right place, on seven builds: the Steam builds of 2025-01-23
   (launch), 2025-02-03, 2025-02-14, 2025-03-06, 2025-11-04 and 2026-06-03 (1.005), and Epic 1.005. On the older
   builds "the right place" is where independent rules agree (see [docs/RULES.md](docs/RULES.md)), or, for two
-  entries, a function read by hand against its 1.005 shape. Two exceptions, both `NotFound` rather than a wrong
+  entries, a function read by hand against its 1.005 shape. Four names added in 2.2.0 go through another entry;
+  on each build their finds were checked against their 1.005 shape and their calls to entries the rules agree on. Two exceptions, both `NotFound` rather than a wrong
   address: `game.options.MaxMateriaLevels` resolves on 1.005 only (Streamlined Progression's switches first appear
   in that build), and `game.materia.FreeRecordCount` on 1.004 and 1.005 (earlier builds have a differently shaped
   function that we have not confirmed).
-- Coverage: 21 names go by the game's registration tables (15 directly, 6 through another such entry), 25 by a
-  string (2 through another entry), 38 by a pattern of at most 16 bytes (4 through another entry). The pattern ones
+- Coverage: 21 names go by the game's registration tables (15 directly, 6 through another such entry), 31 by a
+  string (4 through another entry), 43 by a pattern of at most 16 bytes (6 through another entry). The pattern ones
   are the likeliest to need a new rule after a patch.
 - Speed: all names in about a quarter of a second on one core (three passes over the image).
 - In the game (Steam and Epic 1.005, through a test-only UE4SS mod): every 2.0 name agrees with the known address, and
   the reflection and live lookups agree with UE4SS for seven native classes, twelve Blueprint widget classes and every
   object name. The three names added in 2.1.0 were used in the game by our Mastering Materia mod on Epic 1.005,
-  found there by its own longer patterns, which give the same addresses as these rules. See the changelog for each
-  release.
+  found there by its own longer patterns, which give the same addresses as these rules. The eleven added in 2.2.0
+  are the functions our No Popups mod finds and patches in the game on Steam and Epic 1.005, by its own patterns;
+  these rules give the same addresses. See the changelog for each release.
 
 ## Limits
 

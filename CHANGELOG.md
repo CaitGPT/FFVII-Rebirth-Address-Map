@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.2.0 (2026-12-09)
+
+- New entries, from our No Popups mod (1.1.0), which finds and patches these functions in the game on Steam and Epic
+  1.005. 95 names.
+  - Player control: `game.input.AddLock` and `game.input.RemoveLock` (a control lock by id, under an owner; the
+    remove has no guard, so a remove without its add underflows the lock count), and `game.input.SetBlockBit` (sets
+    one bit of a block mask; the Intel results presenter sets bit 3, which holds the player in place).
+  - Results cards: `game.ui.UiManager.Get` (the UI object the cards go through; the name is ours and uncertain),
+    `game.ui.ShowProgressResults` and `game.ui.ShowCompletedResults`.
+  - Intel: `game.intel.ResultsPresenter` (the step that locks the player, sets block bit 3 and shows the Results
+    cards), `game.intel.LockPlayerForResults` (its lock helper: locks 0x3F and 0x18), and
+    `game.intel.HubBattleEndAddLocks` / `game.intel.HubBattleEndRemoveLocks` (locks 0x10 and 0x18 at an Intel hub's
+    battle end, the hold of about 15 seconds).
+  - Battle: `game.battle.VictoryPose` (the battle-end victory pose routine).
+- All eleven resolve on all seven builds. Seven rules were picked across builds; the other four go through
+  `game.intel.ResultsPresenter`, `game.input.AddLock` or `game.input.RemoveLock`.
+- No Popups' name-pool getter was already in the map as `ue.FNamePool.Get` (and the pool as `ue.FNamePool`).
+
 ## 2.1.0 (2026-12-08)
 
 - New entries, from our Mastering Materia mod: `game.item.AddItemByKey` (adds a count of the item an FName key names,

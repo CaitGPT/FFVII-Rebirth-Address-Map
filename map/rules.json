@@ -504,6 +504,72 @@
    "kind": "func",
    "rule": "P48 85 C0 74 ?? B2 07 48 8B C8 48 83 C4 28|F",
    "why": "the function holding these bytes (B2 07: the switch's option index)"
+  },
+  {
+   "name": "game.input.AddLock",
+   "kind": "func",
+   "rule": "S0005-TITLB|R|F|JB1 18 E8 ?? ?? ?? ??|@3",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.input.RemoveLock",
+   "kind": "func",
+   "rule": "WFEndJunonSoldierFormationManager|R|F|JE8 ?? ?? ?? ?? 40 88 BB 7D 11 00 00|@1",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.input.SetBlockBit",
+   "kind": "func",
+   "rule": "WEngine|R|F|J33 C9 48 8B 55 90 E8 ?? ?? ?? ??|@7",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.ui.UiManager.Get",
+   "kind": "func",
+   "rule": "WWaitMode|R|F|JE8 ?? ?? ?? ?? 33 D2 E8 ?? ?? ?? ??|@1",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.ui.ShowProgressResults",
+   "kind": "func",
+   "rule": "P48 8B D5 44 8A C6 40 88 7C 24 20|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.intel.ResultsPresenter",
+   "kind": "func",
+   "rule": "PC4 C1 7A 11 86 1C 01 00 00 77 ??|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.ui.ShowCompletedResults",
+   "kind": "func",
+   "rule": "Egame.intel.ResultsPresenter|J48 8B C8 E8 ?? ?? ?? ?? EB|@4",
+   "why": "in that entry's function: mov rcx, rax (the UI object); call; jmp"
+  },
+  {
+   "name": "game.intel.LockPlayerForResults",
+   "kind": "func",
+   "rule": "Egame.intel.ResultsPresenter|J74 ?? 49 8B CE E8 ?? ?? ?? ?? 48 8B 05|@6",
+   "why": "the function that entry's function calls here (\"if (flag) lock(this)\")"
+  },
+  {
+   "name": "game.intel.HubBattleEndAddLocks",
+   "kind": "func",
+   "rule": "Egame.input.AddLock|R|-1A|?B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 15|V17=10B1/2|V28=18B1/2",
+   "why": "the function that calls that entry with lock 0x10 (mov cl at +0x17), then lock 0x18 (at +0x28)"
+  },
+  {
+   "name": "game.intel.HubBattleEndRemoveLocks",
+   "kind": "func",
+   "rule": "Egame.input.RemoveLock|R|-1A|?B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 15|V17=10B1/2|V28=18B1/2",
+   "why": "the function that calls that entry with lock 0x10 (mov cl at +0x17), then lock 0x18 (at +0x28)"
+  },
+  {
+   "name": "game.battle.VictoryPose",
+   "kind": "func",
+   "rule": "P45 33 FF 48 89 44 24 78 48 8B F5|F",
+   "why": "the function holding these bytes"
   }
  ]
 }

@@ -1473,6 +1473,182 @@
      "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
     }
    }
+  },
+  {
+   "name": "game.input.AddLock",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (player control lock add: cl = lock id (0x3F, 0x18 and 0x10 seen), rdx = owner; on game.Manager's object at +0x170)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x10D10EC",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 45 8A C8"
+    },
+    "epic-1.005": {
+     "rva": "0x10D10EC",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 45 8A C8"
+    }
+   }
+  },
+  {
+   "name": "game.input.RemoveLock",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (the matching remove, same arguments; it has no guard, so a remove without its add underflows the lock count)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x10D10BC",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 8A D1"
+    },
+    "epic-1.005": {
+     "rva": "0x10D10BC",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 8A D1"
+    }
+   }
+  },
+  {
+   "name": "game.input.SetBlockBit",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (sets bit cl (1 << cl) of a block mask on game.Manager's object at +0x170; the Intel results presenter sets bit 3, which holds the player in place; what the other bits block is not mapped)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x14188FC",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 0F B6 C1"
+    },
+    "epic-1.005": {
+     "rva": "0x141890C",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 0F B6 C1"
+    }
+   }
+  },
+  {
+   "name": "game.ui.UiManager.Get",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (returns the UI object the results cards go through (a global's virtual at +0x168), or null; name from what its callers do, uncertain)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x1987330",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x1987340",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.ui.ShowProgressResults",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (the Results card with the objectives ticked one by one (rcx = game.ui.UiManager.Get's result))",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3716F78",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57"
+    },
+    "epic-1.005": {
+     "rva": "0x3717038",
+     "check": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57"
+    }
+   }
+  },
+  {
+   "name": "game.intel.ResultsPresenter",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (the Intel results presenter step: locks the player, sets block bit 3 and shows the Results cards)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x15EC3A4",
+     "check": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57"
+    },
+    "epic-1.005": {
+     "rva": "0x15EC3B4",
+     "check": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57"
+    }
+   }
+  },
+  {
+   "name": "game.ui.ShowCompletedResults",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (the Results card's \"Completed\" step (rcx = game.ui.UiManager.Get's result, rdx = the presenter))",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3716D54",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x3716E14",
+     "check": "40 53 B8 20 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.intel.LockPlayerForResults",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (the presenter's lock helper: sets this+0x139 once, then adds locks 0x3F and 0x18)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3513CC4",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x3513D54",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.intel.HubBattleEndAddLocks",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (Intel hub battle end: adds locks 0x10 and 0x18 under the hub's owner (the hold of about 15 s))",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x3513D08",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x3513D98",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.intel.HubBattleEndRemoveLocks",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (the matching remove of locks 0x10 and 0x18)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x35096DC",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    },
+    "epic-1.005": {
+     "rva": "0x350976C",
+     "check": "B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0"
+    }
+   }
+  },
+  {
+   "name": "game.battle.VictoryPose",
+   "kind": "func",
+   "source": "No Popups 1.1.0 (proven in the game on Steam and Epic 1.005; found there by its own pattern); read by hand on both copies (the battle-end victory pose routine; its one caller passes the enemy territory row's WinFieldTransitionMotionName (row+0x104) in r9)",
+   "method": "hand",
+   "builds": {
+    "steam-1.005": {
+     "rva": "0x18CEA14",
+     "check": "48 8B C4 48 89 58 08 4C 89 48 20 4C 89 40 18"
+    },
+    "epic-1.005": {
+     "rva": "0x18CEA24",
+     "check": "48 8B C4 48 89 58 08 4C 89 48 20 4C 89 40 18"
+    }
+   }
   }
  ],
  "steam_code_runs": [
