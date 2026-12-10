@@ -98,4 +98,9 @@ static const Entry kEntries[] = {
     {"game.intel.HubBattleEndAddLocks", Kind::Function, "Egame.input.AddLock|R|-1A|?B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 15|V17=10B1/2|V28=18B1/2"},
     {"game.intel.HubBattleEndRemoveLocks", Kind::Function, "Egame.input.RemoveLock|R|-1A|?B8 28 00 00 00 E8 ?? ?? ?? ?? 48 2B E0 48 8B 15|V17=10B1/2|V28=18B1/2"},
     {"game.battle.VictoryPose", Kind::Function, "P45 33 FF 48 89 44 24 78 48 8B F5|F"},
+    {"game.options.Menu.NativeConstruct", Kind::Function, "W$help_message_0010_0012|R|F"},
+    {"game.options.Menu.GetRowValue", Kind::Function, "P89 45 B4 0F BE 43 6A 89 45 B8|F"},
+    {"game.options.Menu.SetValue", Kind::Function, "SBattleSetting_Btn|R|F|J41 0F 94 C0 E8 ?? ?? ?? ??|@5"},
+    {"game.options.WriteStore", Kind::Function, "SUI003_Cancel|R|F|JE8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B CB|@9"},
+    {"game.options.Menu.ApplyChoice", Kind::Function, "P44 8B 87 14 04 00 00 45 33 C9|F"},
 };

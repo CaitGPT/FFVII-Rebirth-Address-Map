@@ -570,6 +570,36 @@
    "kind": "func",
    "rule": "P45 33 FF 48 89 44 24 78 48 8B F5|F",
    "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.options.Menu.NativeConstruct",
+   "kind": "func",
+   "rule": "W$help_message_0010_0012|R|F",
+   "why": "the function that references this string"
+  },
+  {
+   "name": "game.options.Menu.GetRowValue",
+   "kind": "func",
+   "rule": "P89 45 B4 0F BE 43 6A 89 45 B8|F",
+   "why": "the function holding these bytes"
+  },
+  {
+   "name": "game.options.Menu.SetValue",
+   "kind": "func",
+   "rule": "SBattleSetting_Btn|R|F|J41 0F 94 C0 E8 ?? ?? ?? ??|@5",
+   "why": "the function called here, in the function that references the string (sete r8b, the on/off value; call)"
+  },
+  {
+   "name": "game.options.WriteStore",
+   "kind": "func",
+   "rule": "SUI003_Cancel|R|F|JE8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B CB|@9",
+   "why": "the function called here, in the function that references the string"
+  },
+  {
+   "name": "game.options.Menu.ApplyChoice",
+   "kind": "func",
+   "rule": "P44 8B 87 14 04 00 00 45 33 C9|F",
+   "why": "the function holding these bytes (mov r8d, [rdi+0x414]: the row index)"
   }
  ]
 }

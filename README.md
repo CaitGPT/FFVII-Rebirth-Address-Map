@@ -100,8 +100,8 @@ game ships no symbols).
   address: `game.options.MaxMateriaLevels` resolves on 1.005 only (Streamlined Progression's switches first appear
   in that build), and `game.materia.FreeRecordCount` on 1.004 and 1.005 (earlier builds have a differently shaped
   function that we have not confirmed).
-- Coverage: 21 names go by the game's registration tables (15 directly, 6 through another such entry), 31 by a
-  string (4 through another entry), 43 by a pattern of at most 16 bytes (6 through another entry). The pattern ones
+- Coverage: 21 names go by the game's registration tables (15 directly, 6 through another such entry), 34 by a
+  string (4 through another entry), 45 by a pattern of at most 16 bytes (6 through another entry). The pattern ones
   are the likeliest to need a new rule after a patch.
 - Speed: all names in about a quarter of a second on one core (three passes over the image).
 - In the game (Steam and Epic 1.005, through a test-only UE4SS mod): every 2.0 name agrees with the known address, and
@@ -109,7 +109,9 @@ game ships no symbols).
   object name. The three names added in 2.1.0 were used in the game by our Mastering Materia mod on Epic 1.005,
   found there by its own longer patterns, which give the same addresses as these rules. The eleven added in 2.2.0
   are the functions our No Popups mod finds and patches in the game on Steam and Epic 1.005, by its own patterns;
-  these rules give the same addresses. See the changelog for each release.
+  these rules give the same addresses. The five added in 2.3.0 (the Options menu's rows and values) come from an
+  offline reading of the exe, for an unreleased mod's Options menu work, and have not been used in the game yet. See
+  the changelog for each release.
 
 ## Limits
 

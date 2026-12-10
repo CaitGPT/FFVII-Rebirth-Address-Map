@@ -98,4 +98,9 @@ static const OracleEntry kOracle[] = {
     {"game.intel.HubBattleEndAddLocks", 0x3513D08, 0x3513D98},
     {"game.intel.HubBattleEndRemoveLocks", 0x35096DC, 0x350976C},
     {"game.battle.VictoryPose", 0x18CEA14, 0x18CEA24},
+    {"game.options.Menu.NativeConstruct", 0x159D394, 0x159D3A4},
+    {"game.options.Menu.GetRowValue", 0x159B69C, 0x159B6AC},
+    {"game.options.Menu.SetValue", 0x10B9C38, 0x10B9C38},
+    {"game.options.WriteStore", 0x10BB2D0, 0x10BB2D0},
+    {"game.options.Menu.ApplyChoice", 0x10B98D4, 0x10B98D4},
 };

@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.3.0 (2026-12-10)
+
+- New entries: the Options menu's functions, found for an unreleased mod's Options menu work (an offline reading of
+  the Steam 1.005 exe). No mod has used them in the game yet. 100 names.
+  - `game.options.Menu.NativeConstruct`: the Options menu's `NativeConstruct` (in `EndNewOptionsMenu`'s vtable), which
+    fills the menu's `_OptionItems` with the rows added in native code (Inactive Audio Playback, Song Volume and
+    others) each time the menu opens.
+  - `game.options.Menu.GetRowValue`: a row's current value (menu, tab, row index), as the list shows it.
+  - `game.options.Menu.SetValue`: sets one option (menu, `EOptionCategory`, value) in a copy of the option store and
+    writes the copy back; an unknown category changes nothing.
+  - `game.options.WriteStore`: copies 0x800 bytes into the game's option store.
+  - `game.options.Menu.ApplyChoice`: applies the choice picked in a row's popup (menu, choice index) through
+    `SetValue`, then closes the popup.
+- All five resolve on all seven builds. Their rules were picked across builds, and on each build the finds were
+  also checked by their calls: `ApplyChoice` calls `SetValue`, `SetValue` and `NativeConstruct` call `WriteStore`,
+  the `OnOptionListSetupItem` and `OnSelectListPressedItem` natives reach `GetRowValue` and `ApplyChoice`, and
+  `NativeConstruct` is in `EndNewOptionsMenu`'s vtable (slot 101 on 1.005, 100 on the older builds).
+
 ## 2.2.0 (2026-12-09)
 
 - New entries, from our No Popups mod (1.1.0), which finds and patches these functions in the game on Steam and Epic
